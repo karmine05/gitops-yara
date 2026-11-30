@@ -5,7 +5,7 @@
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/wiper.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
  * Commit:    418cfd9aaa89ffc4b6a55e3d01c384facf4fd548
- * Generated: 2026-11-23
+ * Generated: 2026-11-30
  * Rules:     4   Upstream files: 4
  *
  * Upstream rules are licensed under the Elastic License 2.0.

@@ -5,7 +5,7 @@
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/macos/trojan.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
  * Commit:    418cfd9aaa89ffc4b6a55e3d01c384facf4fd548
- * Generated: 2026-11-23
+ * Generated: 2026-11-30
  * Rules:     61   Upstream files: 26
  *
  * Upstream rules are licensed under the Elastic License 2.0.

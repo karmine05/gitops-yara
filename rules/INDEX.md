@@ -1,6 +1,6 @@
 # Rule index
 
-Builds rules from `https://github.com/elastic/protections-artifacts.git` @ `418cfd9aaa89` and `https://github.com/magicsword-io/LOLDrivers.git` @ `39c70ca64ae9`, 2026-11-23.
+Builds rules from `https://github.com/elastic/protections-artifacts.git` @ `418cfd9aaa89` and `https://github.com/magicsword-io/LOLDrivers.git` @ `39c70ca64ae9`, 2026-11-30.
 
 Pass any `sigurl` below to `yara_file` or `yara_process`. One allowlist
 entry in agent options covers this whole tree.
