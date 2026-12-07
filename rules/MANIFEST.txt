@@ -1,168 +1,168 @@
 upstream https://github.com/elastic/protections-artifacts.git
-commit   418cfd9aaa89ffc4b6a55e3d01c384facf4fd548
+commit   3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
 loldrivers https://github.com/magicsword-io/LOLDrivers.git
-commit   39c70ca64ae9b66650e2c50e011eec6f7354e9cf
-built    2026-11-30
+commit   a663ed081294283ebe979ff2eea8f35cb4ded324
+built    2026-12-07
 
 linux/_all.yar
-  rules 957  files 274  bytes 774386
-  sha256 4b3910d28062acb9a06a43f02c19ff9fdbca4a69aff27c839171dd1139865965
+  rules 959  files 276  bytes 776007
+  sha256 df5bea4834efa19bac3267c3f7137e8d1ed981918ace8963392cf128073a4040
 linux/backdoor.yar
   rules 6  files 5  bytes 5700
-  sha256 64ae58f3a733c46f4e713cd2bc52acf38a02759902b93954e080b5b57616c259
+  sha256 9c3d958ae6e74b04d332ef75552cdc26662ad138fcfe26e42e44f6ebdc8ae5a0
 linux/cryptominer.yar
   rules 128  files 23  bytes 94119
-  sha256 6da6f4a3249a40a08e143154babaf0b4e082cd397ade30e4c0685c4cddee6665
+  sha256 4087eef13cc2477b4de7f39daf544ec721c92060187eea42dec5509fcced0c8e
 linux/downloader.yar
   rules 1  files 1  bytes 1280
-  sha256 b1816177a8084d9e976f714b405069559f49c4a2065042fdcec106b97ba2ad48
+  sha256 bbf8bc142a0d31b9035801a8dca12cd4aec630fae39da61eb1894eedf1d1f00c
 linux/exploit.yar
   rules 122  files 57  bytes 96321
-  sha256 c21711a5b4ce22c9e0646940d73d0f748b7404a367d18623e1ad4217d8898ed1
+  sha256 044ba80a6d6eb6e515cbe7bbefe397f49aaf80d94998c8d37db6573f05e44c4d
 linux/generic.yar
   rules 70  files 1  bytes 59581
-  sha256 4fb3c3492daaeacd519754aea2501fd18a991ca170efd1f6184aa0ec571b20f7
+  sha256 e46111731579f8c55431c92a02300e9de4f3ed1cff62104731b122b3c9a03dfc
 linux/hacktool.yar
   rules 58  files 15  bytes 46705
-  sha256 edf3c4028276ffa5c4006b629f5125538faed38053de8ca901a9baef07e27cf7
+  sha256 56b8feda6f09096fa98aa01112d5edacd4f8bc65c4df4db348c4636e6ffbb060
 linux/packer.yar
   rules 1  files 1  bytes 1352
-  sha256 4f083e115bb714b8e4dace578a5c96ff5f7cf9fb61ab5e9676eb4a2a3d8ea571
+  sha256 dccc3d0268be72402ae3dc0b6f280cde95b7d7c48b69f57da942648ebc2c23bd
 linux/proxy.yar
   rules 1  files 1  bytes 1639
-  sha256 f71dc41e9a59ff43bcc10aeb85bc120a24111e4ab0468fba6c93ab4e36856e45
+  sha256 0a8c0388ece2c29aabbdfa3ec62947c7024618ee30e61769e3018e475763f9df
 linux/ransomware.yar
   rules 28  files 24  bytes 25078
-  sha256 44178e8fc2c9a2db18195ed71d3178aded9a3d58c86a93d7a9706c04633b44db
+  sha256 bb0310f9ef2472327d18380db4460d95652ae28c806d46a957f7ad11d6bde592
 linux/rootkit.yar
   rules 27  files 19  bytes 35043
-  sha256 0e48a5bfac7e88af21c50ad32aca27baa2743cca817c8f25a3854b07bafcf78f
+  sha256 f0f45820afa2aa40feff5ae465077be8a4a728a8362d7cc12427535e71d434eb
 linux/shellcode.yar
   rules 8  files 1  bytes 6226
-  sha256 6530a4289aa6575a402d80267e495b2cb63e2b372076ec0a9c973c964c5d5e1d
+  sha256 2064f527563eba7987e42ff92e4c2f7514a43ad279b6c15b0a15296147a8efaa
 linux/trojan.yar
-  rules 441  files 94  bytes 334593
-  sha256 0a52b941e08c339ba6c8e41b7793b28ac9d13c8d961b15974ffbffaa95a065df
+  rules 443  files 96  bytes 336214
+  sha256 990d6440e0f666cf999ecb313e4340231c8a4a70bcdc310af151d75351aed310
 linux/virus.yar
   rules 5  files 4  bytes 4168
-  sha256 0e518c0135c9eec8da7929e07d6ba69406e2cfab4d3b5e27eb144d850e0a2a0e
+  sha256 609403229f3687d3d9f911d3d2b6a1a51037568eb2bb7c3f929257d83c492c1a
 linux/webshell.yar
   rules 2  files 1  bytes 1987
-  sha256 f58a955c8f8e092ee2ff7ff3ac2b3bd420ba3ec66f288a1d98c10ff5ea25e08f
+  sha256 5fecc38b6b46936247f3b85410a299d26c7835358d0a5e9c27a021807e305faa
 linux/worm.yar
   rules 4  files 1  bytes 3380
-  sha256 78568d2c39d3848623b0fa9d5b0bd9df021829ab95498ccff161c0baa0f482bd
+  sha256 a3a1d0a1b7ca232d035c9e5264e513a5816eff3e05c860421a4ce7d0b70083b6
 macos/_all.yar
   rules 151  files 75  bytes 155678
-  sha256 59a19c118bf9eb7e696247c2bbe0161d5ecb6f5474bac12fc575a4a674166891
+  sha256 36d423fc3e4a5e1260d612e3c5d4c1d8e57cb699cfeb69e94c58bae39dfa40a7
 macos/backdoor.yar
   rules 7  files 5  bytes 6551
-  sha256 b8c1c3225e536621cc4e7edc67251d02ea75c4a4e3726d2eba4c65aea8190e39
+  sha256 7430f6cbd568db37a6740167e9b29d203c551663fa4963091d8bff8151ce84d4
 macos/creddump.yar
   rules 1  files 1  bytes 1705
-  sha256 67c302a5e5b82edc829093159962576120aff714b6286ca31e63fcffee8a586e
+  sha256 323fec0929ae5c122afa7bf4718fd738f8e887b62bb190088d0937ae7a1ce9ce
 macos/cryptominer.yar
   rules 4  files 2  bytes 3743
-  sha256 2d1ab89e89d0b5f91bf74149c2644477699767838655d9a136b9c494d79e9039
+  sha256 e49ff9ff9487145889a65e4bcd4edfa890b77439c8d49a93c3a59a9528b3f250
 macos/exploit.yar
   rules 1  files 1  bytes 1439
-  sha256 3ee8b61fdce58f38118ab4efa684f5a9d71fc13fa0cdf254cde331010cecdfbf
+  sha256 6fa81158399a65d3be57d5ba27ba059545df291f56163db9b92db50989da534a
 macos/hacktool.yar
   rules 3  files 3  bytes 4764
-  sha256 41878cb1ee2827d5e87972e79453ffac3f203f3d6b5612a4d53779cdcebbf3f0
+  sha256 36d31d12040aa921386065ea83a25fcbb083760386837466961c87793ccd0a4d
 macos/infostealer.yar
   rules 12  files 8  bytes 18267
-  sha256 fff465d69f3c1f0d9609992314b55b2e69ce5b3546ea7325ac2022e3b59927e5
+  sha256 6b2248b0341a25717685ef17bcbf153b8378758b5075c79a8e79fa4e71f6b5b4
 macos/trojan.yar
   rules 61  files 26  bytes 52918
-  sha256 54c3aae728e3b3ab76e471e5ac800590385d34f54a6ff739cbece52a6da26f14
+  sha256 321045dfac42baaf68e1de209407b5fc58e282953e63f07cfba1a4de8d1995b8
 macos/virus.yar
   rules 7  files 3  bytes 5569
-  sha256 4d05c46fa8c12dfe86a05e28c1cc6ccadbecb07479abb55035cffae4150f414a
+  sha256 4efefd79e10124270f770b19bd8a4c0e794f9278943cdf8390bfb99b322334a3
 multi/_all.yar
   rules 55  files 26  bytes 64740
-  sha256 bd481f98cb611f7f4c795d01d0d61437e111c2efba3bb7c8de5762db157f7d18
+  sha256 e72dfaeb717401b1049abe2904b5cf61fe557ee6633623f677fef012ea6326c7
 multi/attacksimulation.yar
   rules 1  files 1  bytes 1183
-  sha256 090a5b91dae3bd3927b5bb84141b4ab29465a72b3045d7fb89ba4cf9c336e343
+  sha256 8df04b1783945559b477715e87d634a146ba01a89fd8321654ab7535271626a0
 multi/cryptominer.yar
   rules 1  files 1  bytes 1494
-  sha256 b8228fd241d3dd514752611df7ced0119ebdb0b1fa7151051ebb508d2f68e2b0
+  sha256 021d8ef007fdb9a15106274fcd66564b790dd746b4c270b9e06f7e4207ca11f6
 multi/eicar.yar
   rules 1  files 1  bytes 1168
-  sha256 e7c52485b1961850285adddd732bf6d214c34173a0643d78fc23ec6f257fb946
+  sha256 449d9c59a52765638b873408c51b23cd8e597fff0fc6be70cf88d6ff71a2fe6e
 multi/generic.yar
   rules 1  files 1  bytes 1310
-  sha256 e283443c7cb3ef4fb5a0e63161cd480b45b0a39793edadcb61ff54ef3e3cdcb7
+  sha256 626a48a81e7b0af00354fe6b6d7009e36456244eb7929c489193f8452983aa8a
 multi/hacktool.yar
   rules 24  files 6  bytes 30981
-  sha256 ba3bd8643b859d2872a05b1ba8af8d9c0f3da1e8f1753aaaf6bd886fe245c997
+  sha256 2afdbbbea2a0cce4b6ec0ea4e0c4800088b13a4bf09d26cb96f93a3609805ba2
 multi/ransomware.yar
   rules 12  files 7  bytes 12389
-  sha256 0cceb37e2f70b5d2831345e9a9f5bfc615a48ce8a70af2e62f674b2be742ac6e
+  sha256 c719a12d1991438c2f732b485b6f5930715fa823bb941585adc43e3422958e6a
 multi/trojan.yar
   rules 15  files 9  bytes 19250
-  sha256 88b3fae28a7c103ffe1c29734544531711f3a995ea1a4fc0d9d9ee289f1dde3a
+  sha256 16f73fb868257c7312e4a44c088b010adc3fc10b2e33fa48051f310d6e7aaf05
 windows/_all.yar
-  rules 2072  files 760  bytes 2612860
-  sha256 1dcdeb536215aa32025655adb732dfd9ea992d975a366c190b401f82d69e1edd
+  rules 2080  files 763  bytes 2632579
+  sha256 a44afb653584da8cd707d0e077fe78b2e3f59beaed4b782f935fa054aab48988
 windows/attacksimulation.yar
   rules 1  files 1  bytes 1328
-  sha256 a4cf7242c0378d2081dd51ea92973af7fb36a2b78c4cd55d299552ef870b3d9b
+  sha256 0522ed4955fef93656f395f681072e6fb5516676e25290db627242c54682efdf
 windows/backdoor.yar
   rules 4  files 3  bytes 5431
-  sha256 35db60c319f9f9683a7b45a89711afe650be7658c926f0cdbc20bd1277ec90ba
+  sha256 5377ebabd61e604857420f147ea6dad6082e9b891c2359b4aa49e332ac245404
 windows/clickfraud.yar
   rules 1  files 1  bytes 1657
-  sha256 2b24514a0d2f622f6cc9f070c46bbdb7bde4ed4486c84433be1c5178fd9c08df
+  sha256 eb3169294364fb07d9a946fef82dda25c0d245816ea724a72d4edb02393860ad
 windows/cryptominer.yar
   rules 2  files 1  bytes 2143
-  sha256 45a850e84df66413ddf25c874e18d7c4214405b00e5c3f171160d64757c1345a
+  sha256 805281baf137b3badd762a8ad281615d2f7931469519dcdabfd8b43678aecc65
 windows/exploit.yar
   rules 11  files 9  bytes 10834
-  sha256 1a04dc84cbd24e19cd5b00f058bea86e34f3d36f4d8d889c1444239817f0ec88
+  sha256 c6cae65be20a42e0ed5b871261fa2403b5228d7a79a5b1c44c2ed98f5f270739
 windows/generic.yar
   rules 318  files 2  bytes 252821
-  sha256 e21ec14ef78f4922ebe44a313100dcc003a75ed3d82d0e164457d4fd04bd277b
+  sha256 dd1af7da86391b307a6fd7f6f27179ff9d42d5ec86fcab2d1724a2bcfb9ee5ee
 windows/hacktool.yar
   rules 79  files 50  bytes 93529
-  sha256 c821ec653893559eb377c440fd424dabe025dc6861ee6a433236168966e6aca7
+  sha256 c0242b31259b453de941f4c013f33ce2a019e611d1444b60ed007368da923ff5
 windows/infostealer.yar
   rules 5  files 5  bytes 5927
-  sha256 c30fd87b2f35bcd1ce5c02064891336705d4c88c371a622173c8eb5f44ec5693
+  sha256 621dbfa8db0b8e3ecb803fd152b3f33b73111a8393cf5412f9cf2ecfcdb8a186
 windows/loldrivers_maldriver.yar
   rules 344  files 1  bytes 164045
-  sha256 6b08cd18034fd2334e9d99d8e313a31aeb367e9d81aa5b5695ace1c0fcf7e74e
+  sha256 6eef913e882f6093fc087ccb494ea78888ca5b986eb5483d7007c3889af02a3f
 windows/loldrivers_vulndriver.yar
-  rules 1983  files 1  bytes 961271
-  sha256 4acbdc271cb29b4e09256fce6e7f93393adcb06e540be1f6d304cd66c6e787cd
+  rules 1991  files 1  bytes 965151
+  sha256 6c4b47f980dfbdbb7af8ee1434a18960062ae88b52c88c616d875665798b2024
 windows/packer.yar
   rules 1  files 1  bytes 1409
-  sha256 0959b03c528b51919a1f31ed3c1a9fa4902fca44bff735b927f46e25cfbd018a
+  sha256 d022c85904119211f5ced9e61862bb2fdf4b8409f6b993d849c895ac5b11d93f
 windows/pup.yar
   rules 3  files 3  bytes 3274
-  sha256 55e5bb1d621ae327aba46e0fc6ed252f4b7078c225f8f13ea83a3918ef4752e2
+  sha256 7f3ddfbee6230314eed1b1f17b250a6a3321e40dbf66ce992aaa2318e019d6aa
 windows/ransomware.yar
   rules 99  files 55  bytes 108743
-  sha256 2b5085ae83336eaa5f187474e036ff18bd668c354724c0bfabf4f20d931ed3ba
+  sha256 753f1623ce9bd887695d6abb87b83b257b8e5920b30a18419df3df38c904db75
 windows/remoteadmin.yar
   rules 1  files 1  bytes 1472
-  sha256 77fc9a6544b36ff07a55a9ae839bfc4def07f11aa44237c92b28916b6a315fb7
+  sha256 0a12895aa60075db3e3cd5a90cf82a04b02f9029c92dbcdbcf7c7a8bd1be20fd
 windows/rootkit.yar
   rules 103  files 28  bytes 143483
-  sha256 3309ec90927ae3bbd71c7419b11587e99060fb62e280205740a0f05da7514fd8
+  sha256 a905d1974373c5e07fa66ad28d76720ea8e87ad5f19684c51179770ef2c92c1e
 windows/shellcode.yar
   rules 6  files 2  bytes 5148
-  sha256 33ecd0a90d6e338aeab7635b8890760d80172dd942bb1331348e28da69b23594
+  sha256 843fd14bb6d45f47bf86a4b060b27fb6f7b98fdbb987be73419287f3ea9bbb3d
 windows/trojan.yar
-  rules 519  files 214  bytes 549778
-  sha256 2c71552c12e361fe66619f1c090935e8d15527ac9e87ee56972ee0567e06c191
+  rules 528  files 217  bytes 570695
+  sha256 f8ff5d3bdbebde8164b5f10635048689b85d9aca9df0b52127e78bcff363ec48
 windows/virus.yar
   rules 3  files 3  bytes 3244
-  sha256 94f33fb52f9d6b80bceb532e8ed2ebbc8e8c6308b22da2202bd1c090a5c6333f
+  sha256 60f850ce52b74c4e3b3848dd29f89178cf24ad0467df333e754ce46eb3317e4c
 windows/vulndriver.yar
-  rules 857  files 351  bytes 1362311
-  sha256 d79b6969366719dfc298aef635b929e83a07e72f9070d7cee80416e1124c9173
+  rules 856  files 351  bytes 1361113
+  sha256 17da0b480746b32181fadab6464baf7e1e5e382818734c2cc06bc3ab748f49ec
 windows/wiper.yar
   rules 4  files 4  bytes 4719
-  sha256 bb45b0aa50c88b6f6bf255c54b252ca0f86c98b67af3cd50655af56b87c2289d
+  sha256 f8927920db0c09447ff717b7d8c841fc981dbac95b8373bbc4ea1b84637ff857

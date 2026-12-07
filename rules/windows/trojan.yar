@@ -4,9 +4,9 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/trojan.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
- * Commit:    418cfd9aaa89ffc4b6a55e3d01c384facf4fd548
- * Generated: 2026-11-30
- * Rules:     519   Upstream files: 214
+ * Commit:    3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
+ * Generated: 2026-12-07
+ * Rules:     528   Upstream files: 217
  *
  * Upstream rules are licensed under the Elastic License 2.0.
  * See LICENSE-NOTICE.md. Rules are redistributed unmodified.
@@ -60,6 +60,35 @@ rule Windows_Trojan_ACRStealer_f9728d76 {
         $a5 = { 89 45 F8 8B 45 F8 8B 88 A4 00 00 00 89 4D F4 8B 55 F8 }
     condition:
         3 of them
+}
+
+rule Windows_Trojan_ACRStealer_c277e9de {
+    meta:
+        author = "Elastic Security"
+        id = "c277e9de-5e4b-4647-82c1-9c92a11f3ce3"
+        fingerprint = "dbd22f25821f72ae943da5761ffcb8d0572730e2b37afafbccb743bc75dc4818"
+        creation_date = "2026-10-30"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.ACRStealer"
+        reference_sample = "c3fcb1c93c17c6359ed914250c8184dd0b496dd80fb14644bf736cb4228f693f"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = { 69 ?? 93 A7 A4 C6 01 ?? BA 95 0A 22 27 [12] 69 ?? B7 C1 7C 51 }
+        $a2 = { 69 ?? 93 A7 A4 C6 01 ?? BA 95 0A 22 27 [14] 69 ?? B7 C1 7C 51 }
+        $a3 = { 69 ?? 93 A7 A4 C6 01 ?? BA 95 0A 22 27 [16] 69 ?? B7 C1 7C 51 }
+        $a4 = { 69 ?? 93 A7 A4 C6 BA 95 0A 22 27 89 ?? F7 E2 01 ?? 69 ?? B7 C1 7C 51 }
+        $a5 = { 69 45 ?? 93 A7 A4 C6 89 44 24 ?? 69 ?? ?? B7 C1 7C 51 }
+        $a6 = { 69 ?? 93 A7 A4 C6 BA 95 0A 22 27 89 ?? F7 E2 89 ?? 01 ?? 69 ?? B7 C1 7C 51 }
+        $a7 = { 69 ?? 93 A7 A4 C6 01 ?? E9 [18] 69 ?? B7 C1 7C 51 }
+        $b1 = { 0F A4 ?? 01 31 ?? 81 E? FF 07 FF FF 81 C? 00 01 00 00 }
+        $b2 = { 0F A4 ?? 01 31 ?? 25 FF 07 FF FF 05 00 01 00 00 }
+        $b3 = { 0F A4 ?? 01 33 ?? 81 E? FF 07 FF FF 81 C? 00 01 00 00 }
+    condition:
+        any of ($a*) and any of ($b*)
 }
 
 // ---- Windows_Trojan_Adaptix.yar ----
@@ -1800,6 +1829,32 @@ rule Windows_Trojan_Clipbanker_787b130b {
         any of them
 }
 
+// ---- Windows_Trojan_CloudHaze.yar ----
+rule Windows_Trojan_CloudHaze_e1d955e8 {
+    meta:
+        author = "Elastic Security"
+        id = "e1d955e8-5233-466d-9175-430f0bcdd011"
+        fingerprint = "9bbb1574078aa5303e81d44b8d0ed68fd85f1400b19bbc750e6043d232089d8d"
+        creation_date = "2026-10-19"
+        last_modified = "2026-11-02"
+        threat_name = "Windows.Trojan.CloudHaze"
+        reference_sample = "1a7f0e2e962a6e6c80b08e77d88dfa50ec8ce2d1f1efd4dd26d3fb14b94d4399"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $seq1 = { 46 8A 2C 3F 45 31 F6 89 E8 44 00 E8 41 0F 98 C6 49 FF C6 48 89 D9 4C 89 F2 }
+        $seq2 = { 4C 8B 3C 5F 4C 8B 64 5F 08 48 8B 74 5F 10 4C 8B 74 5F 18 48 8B 44 5F 20 48 89 44 24 78 48 8B 6C 5F 28 }
+        $seq3 = { 48 81 C7 B0 14 00 00 B9 90 00 00 00 31 C0 F3 AB 48 81 C6 40 02 00 00 }
+        $seq4 = { 48 8B 44 24 60 48 89 44 24 40 48 8B 44 24 70 48 89 44 24 38 48 89 7C 24 28 48 89 8C 24 B8 01 00 00 48 89 4C 24 20 }
+        $seq5 = { 48 89 85 68 07 00 00 48 8B 81 78 02 00 00 48 89 85 80 07 00 00 48 8B 81 80 02 00 00 48 89 85 88 07 00 00 48 8B 81 90 02 00 00 48 89 85 90 07 00 00 48 8B 81 98 02 00 00 48 89 85 98 07 00 00 48 8B 81 B0 04 00 00 48 89 85 A0 07 00 00 }
+        $str6 = "--check--check-gui" ascii fullword
+    condition:
+        3 of them
+}
+
 // ---- Windows_Trojan_CobaltStrike.yar ----
 rule Windows_Trojan_CobaltStrike_c851687a {
     meta:
@@ -2878,6 +2933,31 @@ rule Windows_Trojan_CobaltStrike_7f8da98a {
         all of them
 }
 
+rule Windows_Trojan_CobaltStrike_bbe53438 {
+    meta:
+        author = "Elastic Security"
+        id = "bbe53438-37f7-48ef-a254-216cba180feb"
+        fingerprint = "080ad1d91219c716d12871ac1938825a0fe8bf3343066bb56f16e3472b25d902"
+        creation_date = "2026-03-16"
+        last_modified = "2026-11-02"
+        threat_name = "Windows.Trojan.CobaltStrike"
+        reference_sample = "24b4998babca04067c5df76dfcf32a2da053cd835074b586a45ff2303df2a56e"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = { 4C 8D 5C 24 50 49 8B 5B 20 49 ?? ?? ?? ?? ?? ?? 30 49 8B E3 41 5F 41 5E 5F C3 CC 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 50 83 3D 01 4D 03 00 00 41 8B D9 49 8B F8 48 8B F2 48 }
+        $a2 = { 48 8B 5C 24 40 48 83 C4 30 5F ?? ?? ?? ?? ?? ?? 5C 24 08 57 48 83 EC 20 48 8B D9 BF 11 00 00 00 8B CF E8 EB 3D FF FF 85 C0 74 27 45 33 C9 45 33 C0 48 8B D3 33 C9 E8 33 40 FF FF 48 8B 0D D4 57 }
+        $a3 = { 85 C0 74 0A 48 8B CB E8 AD E7 ?? ?? ?? ?? ?? ?? C3 48 8B 5C 24 40 48 8B 6C 24 48 48 8B 74 24 50 48 8B 7C 24 58 48 83 C4 30 41 5E C3 CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 83 3D 4D }
+        $a4 = { 59 59 8B 4C 24 10 8B D6 E8 E9 ?? ?? ?? ?? ?? ?? 70 8D 8C 24 70 02 00 00 E8 63 01 00 00 8B 44 24 10 B9 00 10 00 00 8B 58 28 03 DE 66 85 48 16 74 05 8B 58 70 03 DE 85 FF 74 16 8D 44 24 70 8B CF }
+        $a5 = { 48 8B F0 48 83 F8 FF 75 07 33 ?? ?? ?? ?? ?? ?? 48 89 5C 24 40 48 8D 84 24 50 06 00 00 48 89 5C 24 38 45 33 C9 48 89 44 24 30 45 33 C0 48 8D 44 24 50 C7 44 24 28 F0 05 00 00 BA 7F 74 04 40 48 }
+        $a6 = { 8B 4D F8 8B 5E 10 8B 3E 03 D9 ?? ?? ?? ?? ?? ?? 3B 00 74 76 8B 75 F4 85 FF 74 28 8B 17 85 D2 79 22 8B 40 3C 8B 4D FC 8B 44 08 78 03 C1 0F B7 CA 2B 48 10 8B 40 1C 8D 04 88 8B 4D FC 8B 04 08 03 }
+    condition:
+        any of them
+}
+
 // ---- Windows_Trojan_CristalLoaders.yar ----
 rule Windows_Trojan_CristalLoaders_652f19ab {
     meta:
@@ -2901,6 +2981,33 @@ rule Windows_Trojan_CristalLoaders_652f19ab {
         $b2 = { 41 5B 41 5A 41 59 41 58 5A 59 FF D0 }
     condition:
         1 of ($a*) or all of ($b*)
+}
+
+// ---- Windows_Trojan_Cruciferra.yar ----
+rule Windows_Trojan_Cruciferra_729405e2 {
+    meta:
+        author = "Elastic Security"
+        id = "729405e2-49cc-414e-baa3-b81d04cc2c11"
+        fingerprint = "9aca4ba5d0e765dbb26d090e5731d7c2393366d8c422fb0967378a3125a8e966"
+        creation_date = "2026-10-11"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.Cruciferra"
+        reference_sample = "1d36e2bb7662fc84a485cc531e212dc61971b29ba2d549e3065d9de074a3bdba"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $seq1 = { 4C 8B F3 4C 33 76 ?? 49 BF 22 AE 28 D7 98 2F 8A 42 4D 33 F7 83 FD 01 0F 86 }
+        $seq2 = { 33 D2 85 FF 0F 8E ?? ?? ?? ?? 39 78 ?? 7C ?? 8B CA 4C 8B 44 CE ?? 41 B9 C5 9D 1C 81 45 33 D2 45 8B 58 ?? 45 85 DB 7E ?? 41 8B DA 41 0F B7 5C 58 ?? 83 FB 41 7C ?? 83 FB 5A 7E }
+        $seq3 = { 44 03 C1 45 33 D8 41 C1 C3 10 41 03 D3 33 CA C1 C1 0C 44 03 C1 45 33 D8 41 C1 C3 08 41 03 D3 33 CA C1 C1 07 45 8B CA 46 33 44 8F 10 41 FF C2 41 83 FA 18 }
+        $seq4 = { 48 8B 52 08 48 8B 01 FF 50 58 48 8B F8 48 8B CE 48 8B D7 }
+        $seq5 = { 45 69 F6 0D 66 19 00 41 81 C6 5F F3 6E 3C 41 FF C5 41 83 FD 30 }
+        $seq6 = { B8 1D 3C E9 A7 80 39 00 74 ?? 48 8D 51 01 0F B6 09 33 C1 C1 C0 0D 69 C0 A9 D2 B7 C5 8B C8 C1 E9 0F 33 C1 80 3A 00 48 8B CA 75 }
+        $seq7 = { 41 8B DA 41 0F B7 5C 58 0C 83 FB 41 7C ?? 83 FB 5A 7E ?? EB ?? 83 C3 20 0F B7 DB 0F B7 EB 44 33 CD 45 69 C9 93 01 00 01 41 FF C2 45 3B DA 7F }
+    condition:
+        2 of them
 }
 
 // ---- Windows_Trojan_Cryptbot.yar ----
@@ -3514,6 +3621,103 @@ rule Windows_Trojan_Donutloader_21e801e0 {
         $a = { 48 89 45 F0 48 8B 45 F0 48 81 C4 D0 00 00 00 5D C3 55 48 81 EC 60 02 00 00 48 8D AC 24 80 00 00 00 48 89 8D F0 01 00 00 48 89 95 F8 01 00 00 4C 89 85 00 02 00 00 4C 89 8D 08 02 00 00 48 C7 85 }
     condition:
         all of them
+}
+
+rule Windows_Trojan_Donutloader_7cd8368b {
+    meta:
+        author = "Elastic Security"
+        id = "7cd8368b-5fa6-419e-baae-719c38d3fb6f"
+        fingerprint = "93020e9b297a0670f7dfa46a14d3e4291633d62893783736400b951160bc6c94"
+        creation_date = "2026-10-27"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.Donutloader"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $instance_01 = { 8B 07 2D 3C 02 00 00 50 8D 87 3C 02 00 00 50 8D 47 14 50 8D 47 04 50 }
+        $instance_02 = { 8B 03 2D 40 02 00 00 50 8D 83 40 02 00 00 50 8D 43 14 50 8D 43 04 50 }
+        $instance_03 = { 8B 45 ?? 05 40 02 00 00 89 44 24 ?? 8B 45 ?? ( 89 C1 | 8B C8 ) 83 C1 04 ( 89 C2 | 8B D0 ) 83 C2 14 8B 74 24 ?? 8B 38 81 C7 C0 FD FF FF }
+        $instance_04 = { 8D 83 40 02 00 00 8D 4B 04 8D 53 14 BF C0 FD FF FF 03 3B 57 50 52 51 }
+        $instance_05 = { 8B 45 ?? 05 3C 02 00 00 89 44 24 ?? 8B 45 ?? ( 89 C1 | 8B C8 ) 83 C1 04 ( 89 C2 | 8B D0 ) 83 C2 14 8B 74 24 ?? 8B 38 81 C7 C4 FD FF FF }
+        $instance_06 = { 8D 83 3C 02 00 00 8D 4B 04 8D 53 14 BF C4 FD FF FF 03 3B 57 50 52 51 }
+        $instance_07 = { 8B 45 ?? 05 40 02 00 00 89 45 ?? 8B 45 ?? 8B 00 2D 40 02 00 00 8B 55 ?? 8D 4A 14 8B 55 ?? 83 C2 04 89 44 24 ?? 8B 45 ?? 89 44 24 ?? 89 4C 24 04 89 14 24 }
+        $instance_08 = { 8B 06 2D 40 02 00 00 89 44 24 ?? 8D 86 40 02 00 00 89 44 24 ?? 8D 46 14 89 44 24 04 8D 46 04 89 04 24 }
+        $instance_09 = { 8B 45 ?? 05 3C 02 00 00 89 45 ?? 8B 45 ?? 8B 00 2D 3C 02 00 00 8B 55 ?? 8D 4A 14 8B 55 ?? 83 C2 04 89 44 24 ?? 8B 45 ?? 89 44 24 ?? 89 4C 24 04 89 14 24 }
+        $instance_10 = { 8B 03 2D 3C 02 00 00 89 44 24 ?? 8D 83 3C 02 00 00 89 44 24 ?? 8D 43 14 89 44 24 04 8D 43 04 89 04 24 }
+        $instance_11 = { 8D 82 40 02 00 00 8D 4A 04 8B 14 24 83 C2 14 BE C0 FD FF FF 8B 3C 24 03 37 56 50 52 51 }
+        $instance_12 = { 8D 82 3C 02 00 00 8D 4A 04 8B 14 24 83 C2 14 BE C4 FD FF FF 8B 3C 24 03 37 56 50 52 51 }
+        $instance_13 = { 8B 45 ?? 2D 40 02 00 00 89 44 24 ?? 8D 85 40 02 00 00 89 44 24 ?? 8D 45 14 89 44 24 04 8D 45 04 89 04 24 }
+        $instance_14 = { 89 4C 24 ?? 2D 3C 02 00 00 89 44 24 ?? 8D 81 3C 02 00 00 89 44 24 ?? 8D 41 14 89 44 24 04 8D 41 04 89 04 24 }
+        $instance_15 = { 8B 06 2D 40 02 00 00 50 8D 86 40 02 00 00 50 8D 46 14 50 8D 46 04 50 }
+        $instance_16 = { 8B 06 2D 3C 02 00 00 50 8D 86 3C 02 00 00 50 8D 46 14 50 8D 46 04 50 }
+        $instance_17 = { 8D 83 3C 02 00 00 8D 4B 04 8D 53 14 BE C4 FD FF FF 03 33 56 50 52 51 }
+        $instance_18 = { 8D 85 40 02 00 00 8D 4D 04 8D 55 14 BE C0 FD FF FF 03 75 ?? 56 50 52 51 }
+        $instance_19 = { 8D 85 3C 02 00 00 8D 4D 04 8D 55 14 BE C4 FD FF FF 03 75 ?? 56 50 52 51 }
+        $instance_20 = { 8B 06 2D 3C 02 00 00 89 44 24 ?? 8D 86 3C 02 00 00 89 44 24 ?? 8D 46 14 89 44 24 04 8D 46 04 89 04 24 }
+        $maru_01 = { C6 06 80 83 FD 0C 72 ?? 53 8D 44 24 ?? 57 50 E8 ?? ?? ?? ?? 6A 10 33 F8 33 DA 8D 44 24 ?? 6A 00 50 E8 ?? ?? ?? ?? 83 C4 18 8B 44 24 ?? 8B 74 24 ?? C1 E0 03 46 89 44 24 ?? 89 74 24 ?? 53 }
+        $maru_02 = { C6 06 80 83 FF 0C 72 ?? 55 8D 44 24 ?? 53 50 E8 ?? ?? ?? ?? 6A 10 33 D8 33 EA 8D 44 24 ?? 6A 00 50 E8 ?? ?? ?? ?? 83 C4 18 8B 44 24 ?? 8B 74 24 ?? C1 E0 03 46 6A 10 89 44 24 ?? 5F }
+        $maru_03 = { C6 44 04 ?? 80 83 7C 24 ?? 0C 72 ?? 8B 4C 24 ?? 8B 54 24 ?? ( 89 E0 | 8B C4 ) 89 50 08 89 48 04 8D 4C 24 ?? 89 08 }
+        $maru_04 = { C6 07 80 83 FB 0C 72 ?? 8D 5C 24 04 ( 89 D9 | 8B CB ) ( 89 F2 | 8B D6 ) 8B 3C 24 57 E8 ?? ?? ?? ?? 83 C4 04 31 D7 31 C6 6A 10 6A 00 53 E8 ?? ?? ?? ?? 83 C4 0C EB ?? 8B 3C 24 8D 4C 24 04 89 69 0C }
+        $maru_05 = { C6 00 80 83 7D ?? 0B 76 ?? 8B 45 ?? 8B 55 ?? 89 44 24 04 89 54 24 ?? 8D 45 ?? 89 04 24 E8 ?? ?? ?? ?? 31 45 ?? 31 55 ?? C7 44 24 ?? 10 00 00 00 C7 44 24 04 00 00 00 00 8D 45 ?? 89 04 24 }
+        $maru_06 = { C6 44 1D ?? 80 8D 4D ?? 76 ?? 89 74 24 04 89 7C 24 ?? 89 0C 24 E8 ?? ?? ?? ?? 8D 4D ?? C7 44 24 ?? 10 00 00 00 31 C6 31 C0 89 0C 24 31 D7 89 44 24 04 E8 ?? ?? ?? ?? 8B 45 ?? BB 01 00 00 00 C1 E0 03 }
+        $maru_07 = { C6 07 80 84 DB 89 6C 24 ?? 0F 84 ?? ?? ?? ?? 8B 44 24 04 8B 6C 24 ?? 8B 4C 24 ?? 8B 54 24 ?? C7 44 24 ?? 00 00 00 00 C7 04 24 1A 00 00 00 }
+        $maru_08 = { C6 44 24 ?? 80 89 74 24 04 C1 E3 03 89 7C 24 ?? 89 2C 24 89 5C 24 ?? E8 ?? ?? ?? ?? 83 C4 3C 5B 31 F0 31 FA 5E 5F 5D C3 }
+        $maru_09 = { C6 07 80 83 FE 0C 0F 82 ?? ?? ?? ?? 0F 10 44 24 ?? ( 8B FB | 89 DF ) C7 44 24 ?? 00 00 00 00 ( 8B DD | 89 EB ) ( 8B D5 | 89 EA ) 8B 6C 24 ?? 0F 11 44 24 ?? 8B 44 24 ?? 8B 4C 24 ?? 8B 74 24 ?? 89 44 24 ?? 8B 44 24 ?? 89 44 24 14 }
+        $maru_10 = { C6 07 80 84 DB 74 ?? ( 89 E7 | 8B FC ) ( 89 F9 | 8B CF ) ( 89 F2 | 8B D6 ) 8B 5C 24 ?? 53 E8 ?? ?? ?? ?? 83 C4 04 31 D3 31 C6 6A 10 6A 00 57 E8 ?? ?? ?? ?? 83 C4 0C EB ?? 8B 5C 24 ?? C1 E5 03 }
+        $maru_11 = { C6 44 34 ?? 80 83 FE 0C 0F 82 ?? ?? ?? ?? 88 5C 24 ?? 89 7C 24 ?? 31 C0 66 66 66 66 66 66 2E 0F 1F 84 00 00 00 00 00 8B 4C 84 ?? 89 4C 84 14 40 83 F8 04 75 ?? 8B 44 24 14 }
+        $maru_12 = { C6 44 1C ?? 80 83 FB 0B 77 ?? 8D 04 F5 00 00 00 00 89 44 24 ?? BB 01 00 00 00 89 7C 24 04 89 6C 24 ?? 8D 44 24 ?? 89 04 24 E8 ?? ?? ?? ?? 31 C7 31 D5 85 DB 75 ?? 8B 44 24 ?? 0F B6 04 30 83 FE 40 }
+    condition:
+        any of ($instance_*) and any of ($maru_*)
+}
+
+rule Windows_Trojan_Donutloader_ff8e9a53 {
+    meta:
+        author = "Elastic Security"
+        id = "ff8e9a53-11bd-4148-834a-411be7b27774"
+        fingerprint = "b09de9b70adaaf2aae995b90af8226207c17ff0095f30d6a0da6e6c07c026906"
+        creation_date = "2026-10-27"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.Donutloader"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $instance_01 = { 44 8B 0F 4C 8D 87 3C 02 00 00 41 81 E9 3C 02 00 00 48 8D 57 14 48 8D 4F 04 }
+        $instance_02 = { 44 8B 0E 4C 8D 86 40 02 00 00 41 81 E9 40 02 00 00 48 8D 56 14 48 8D 4E 04 }
+        $instance_03 = { 48 8B 84 24 ?? ?? ?? ?? 48 05 40 02 00 00 48 89 44 24 ?? 48 8B 8C 24 ?? ?? ?? ?? 48 83 C1 04 48 8B 94 24 ?? ?? ?? ?? 48 83 C2 04 48 83 C2 10 4C 8B 44 24 ?? 48 8B 84 24 ?? ?? ?? ?? 8B 00 48 2D 40 02 00 00 }
+        $instance_04 = { 4C 8D 83 40 02 00 00 48 8D 4B 04 48 8D 53 14 41 B9 C0 FD FF FF 44 03 0B }
+        $instance_05 = { 48 8B 84 24 ?? ?? ?? ?? 48 05 3C 02 00 00 48 89 44 24 ?? 48 8B 8C 24 ?? ?? ?? ?? 48 83 C1 04 48 8B 94 24 ?? ?? ?? ?? 48 83 C2 04 48 83 C2 10 4C 8B 44 24 ?? 48 8B 84 24 ?? ?? ?? ?? 8B 00 48 2D 3C 02 00 00 }
+        $instance_06 = { 4C 8D 83 3C 02 00 00 48 8D 4B 04 48 8D 53 14 41 B9 C4 FD FF FF 44 03 0B }
+        $instance_07 = { 48 8B 85 ?? ?? ?? ?? 48 05 40 02 00 00 48 89 85 ?? ?? ?? ?? 48 8B 85 ?? ?? ?? ?? 8B 00 44 8D 80 C0 FD FF FF 48 8B 85 ?? ?? ?? ?? 48 8D 50 14 48 8B 85 ?? ?? ?? ?? 48 83 C0 04 }
+        $instance_08 = { 48 8D 53 14 48 8D 4B 04 4C 8D 83 40 02 00 00 44 8D 88 C0 FD FF FF }
+        $instance_09 = { 48 8B 85 ?? ?? ?? ?? 48 05 3C 02 00 00 48 89 85 ?? ?? ?? ?? 48 8B 85 ?? ?? ?? ?? 8B 00 44 8D 80 C4 FD FF FF 48 8B 85 ?? ?? ?? ?? 48 8D 50 14 48 8B 85 ?? ?? ?? ?? 48 83 C0 04 }
+        $instance_10 = { 48 8D 53 14 48 8D 4B 04 4C 8D 83 3C 02 00 00 44 8D 88 C4 FD FF FF }
+        $instance_11 = { 4C 8D 86 40 02 00 00 48 8D 4E 04 48 8D 56 14 41 B9 C0 FD FF FF 44 03 0E }
+        $instance_12 = { 4C 8D 86 3C 02 00 00 48 8D 4E 04 48 8D 56 14 41 B9 C4 FD FF FF 44 03 0E }
+        $instance_13 = { 4D 8D 85 3C 02 00 00 49 8D 4D 04 49 8D 55 14 41 B9 C4 FD FF FF 45 03 4D 00 }
+        $instance_14 = { 48 8D 53 14 48 8D 4B 04 44 8D 88 C0 FD FF FF 4C 8D 83 40 02 00 00 }
+        $instance_15 = { 48 8D 53 14 48 8D 4B 04 44 8D 88 C4 FD FF FF 4C 8D 83 3C 02 00 00 }
+        $maru_01 = { C6 03 80 83 FE 0C 72 ?? ( 48 8B D7 | 48 89 FA ) 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 33 D2 48 8D 4C 24 ?? 48 33 F8 44 8D 42 10 E8 ?? ?? ?? ?? 8D 04 ED 00 00 00 00 41 FF C6 }
+        $maru_02 = { C6 03 80 83 FF 0C 72 ?? ( 48 8B D6 | 48 89 F2 ) 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 33 D2 48 8D 4C 24 ?? 48 33 F0 44 8D 42 10 E8 ?? ?? ?? ?? ( 8B C5 | 89 E8 ) BF 10 00 00 00 C1 E0 03 89 44 24 ?? 41 FF C6 83 FF 10 }
+        $maru_03 = { C6 03 80 83 FD 0C 72 ?? ( 48 8B D7 | 48 89 FA ) 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 33 D2 48 8D 4C 24 ?? 48 33 F8 44 8D 42 10 E8 ?? ?? ?? ?? 42 8D 04 F5 00 00 00 00 FF C6 }
+        $maru_04 = { C6 44 04 ?? 80 83 7C 24 ?? 0C 72 ?? 48 8B 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 33 44 24 ?? 48 89 44 24 ?? 48 8D 4C 24 ?? 31 D2 41 B8 10 00 00 00 E8 ?? ?? ?? ?? 8B 44 24 ?? C1 E0 03 }
+        $maru_05 = { C6 07 80 41 83 FF 0C 72 ?? 48 8D 7C 24 ?? ( 48 89 F9 | 48 8B CF ) ( 48 89 F2 | 48 8B D6 ) E8 ?? ?? ?? ?? 48 31 C6 ( 48 89 F9 | 48 8B CF ) 31 D2 41 B8 10 00 00 00 E8 ?? ?? ?? ?? 48 8D 4C 24 ?? 44 89 71 0C }
+        $maru_06 = { C6 44 05 ?? 80 83 7D ?? 0B 76 ?? 48 8B 55 ?? 48 8D 45 ?? ( 48 89 C1 | 48 8B C8 ) E8 ?? ?? ?? ?? 48 31 45 ?? 48 8D 45 ?? 41 B8 10 00 00 00 BA 00 00 00 00 ( 48 89 C1 | 48 8B C8 ) E8 ?? ?? ?? ?? 8B 45 ?? C1 E0 03 89 45 ?? C7 45 ?? 10 00 00 00 }
+        $maru_07 = { 42 C6 44 2C ?? 80 83 FE 0B 76 ?? ( 48 89 DA | 48 8B D3 ) ( 48 89 E9 | 48 8B CD ) E8 ?? ?? ?? ?? 41 B8 10 00 00 00 31 D2 ( 48 89 E9 | 48 8B CD ) 48 31 C3 E8 ?? ?? ?? ?? 8D 04 FD 00 00 00 00 BE 01 00 00 00 89 44 24 ?? EB ?? FF C6 }
+        $maru_08 = { 41 C6 06 80 45 84 ED 0F 84 ?? ?? ?? ?? 8B 4C 24 ?? 44 8B 74 24 ?? 8B 54 24 ?? 44 8B 64 24 ?? ( 48 89 D8 | 48 8B C3 ) 48 C1 E8 20 45 31 C9 41 BA 1A 00 00 00 ( 41 89 D8 | 44 8B C3 ) 0F 1F 40 00 41 C1 C0 18 41 01 C0 41 31 C8 }
+        $maru_09 = { C6 44 24 ?? 80 C1 E3 03 ( 48 89 FA | 48 8B D7 ) ( 48 89 E9 | 48 8B CD ) 89 5C 24 ?? E8 ?? ?? ?? ?? 48 31 F8 48 83 C4 30 5B 5E 5F 5D 41 5C C3 }
+        $maru_10 = { C6 07 80 83 FB 0C 0F 82 ?? ?? ?? ?? 0F 28 44 24 ?? ( 4C 8B D6 | 49 89 F2 ) 66 0F 7F 44 24 ?? 41 BF 02 00 00 00 44 8B 5C 24 ?? ( 8B D6 | 89 F2 ) 8B 5C 24 ?? 8B 7C 24 ?? 44 8B 44 24 ?? 49 C1 EA 20 }
+        $maru_11 = { C6 07 80 84 DB 74 ?? 48 8D 7C 24 ?? ( 48 89 F9 | 48 8B CF ) ( 48 89 F2 | 48 8B D6 ) E8 ?? ?? ?? ?? 48 31 C6 ( 48 89 F9 | 48 8B CF ) 31 D2 41 B8 10 00 00 00 E8 ?? ?? ?? ?? 41 C1 E6 03 }
+        $maru_12 = { C6 44 24 ?? 80 C1 E3 03 ( 48 89 F2 | 48 8B D6 ) ( 48 89 E9 | 48 8B CD ) 89 5C 24 ?? E8 ?? ?? ?? ?? 48 31 F0 48 83 C4 38 5B 5E 5F 5D 41 5C 41 5D C3 }
+        $maru_13 = { 41 C6 06 80 41 83 FC 0C 0F 82 ?? ?? ?? ?? 31 C0 66 66 66 66 2E 0F 1F 84 00 00 00 00 00 8B 4C 84 ?? 89 4C 84 ?? 48 FF C0 48 83 F8 04 }
+        $maru_14 = { 42 C6 44 34 ?? 80 83 FB 0B 77 ?? 8D 04 F5 00 00 00 00 89 44 24 ?? BB 01 00 00 00 }
+    condition:
+        any of ($instance_*) and any of ($maru_*)
 }
 
 // ---- Windows_Trojan_DoorMe.yar ----
@@ -12225,6 +12429,89 @@ rule Windows_Trojan_WMLoader_d2c7b963 {
         $seq2 = { 41 B8 20 00 00 00 BA 01 30 00 00 48 8B 4C 24 30 E8 ?? ?? ?? ?? 85 C0 75 07 B8 07 00 00 00 EB }
     condition:
         all of them
+}
+
+// ---- Windows_Trojan_WardenStealer.yar ----
+rule Windows_Trojan_WardenStealer_0fe9081a {
+    meta:
+        author = "Elastic Security"
+        id = "0fe9081a-558d-4f04-8451-527f20f88f08"
+        fingerprint = "13272e2b589f8b04347cebf0eceb3e7b81fba49ac5aa78da6d87738ee955dcea"
+        creation_date = "2026-10-27"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.WardenStealer"
+        reference_sample = "41eb1d1de5f7a86bc24b106c6ce139a0e88912f605406e72c9bfb655a1b98640"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $str1 = "ConnectixCPU" ascii fullword
+        $str2 = "VBoxVBoxVBox" ascii fullword
+        $str3 = "XenVMMXenVMM" ascii fullword
+        $str4 = "Linux KVM Hv" ascii fullword
+        $str5 = "MiniVisor" ascii fullword
+        $str6 = "NoirVisor ZT" ascii fullword
+        $str7 = "Neko ProjectX" ascii fullword
+        $str8 = "Compaq FX!32" ascii fullword
+        $str9 = "Jailhouse" ascii fullword
+        $str10 = "GetSystemFirmwareTable" ascii fullword
+        $str11 = "GetUserDefaultLocaleName" ascii fullword
+        $str12 = "RtlGetCompressionWorkSpaceSize" ascii fullword
+    condition:
+        all of them
+}
+
+rule Windows_Trojan_WardenStealer_d1454cfe {
+    meta:
+        author = "Elastic Security"
+        id = "d1454cfe-b499-46d6-85d3-a21c73207b2c"
+        fingerprint = "4757b3d28f6ac5662750a803b18b852b00ec54414796da3b9d4ff732823b0b3c"
+        creation_date = "2026-10-27"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.WardenStealer"
+        reference_sample = "41eb1d1de5f7a86bc24b106c6ce139a0e88912f605406e72c9bfb655a1b98640"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $str1 = "certutil.exe -urlcache -split" ascii fullword
+        $str2 = "RobloxCookies.dat" ascii fullword
+        $str3 = "aster_app_bound_encrypted_key" ascii fullword
+        $str4 = "config\\config.vdf" ascii fullword
+        $str5 = "bitcoincash:" ascii fullword
+        $str6 = "tokens.txt" ascii fullword
+    condition:
+        5 of them
+}
+
+rule Windows_Trojan_WardenStealer_e558f57d {
+    meta:
+        author = "Elastic Security"
+        id = "e558f57d-54e5-4b6d-aba8-6099576f3b3c"
+        fingerprint = "e776f1f0a6a9b5c6e528fbe0728d5527f99c0b1a96f89e8411d068d343489c82"
+        creation_date = "2026-10-27"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.WardenStealer"
+        reference_sample = "41eb1d1de5f7a86bc24b106c6ce139a0e88912f605406e72c9bfb655a1b98640"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $seq1 = { 48 83 EC 58 44 8B 41 ?? 48 8D 44 24 ?? 41 83 F8 00 75 ?? 48 83 C4 58 C3 }
+        $seq2 = { 56 48 83 EC 40 4C 8B 19 49 8B 13 4D 8B 43 ?? 4D 8B 4B ?? 49 8B 73 ?? 49 C7 03 00 00 00 00 48 8D 4C 24 ?? 48 83 FA 00 }
+        $seq3 = { 56 57 48 83 EC 28 89 CF 48 89 D6 FF 15 ?? ?? ?? ?? 48 83 F8 00 74 ?? 49 89 F0 48 89 C1 89 FA 48 83 C4 28 5F 5E 48 FF 25 }
+        $seq4 = { 40 55 48 83 EC 20 48 8B EA 80 7D ?? 00 74 ?? B9 03 00 00 00 E8 ?? ?? ?? ?? 90 48 83 C4 20 5D C3 }
+        $seq5 = { 48 8B 5E ?? 48 8B 46 ?? 49 89 DA 49 31 C2 4D 85 D2 74 ?? EB ?? 48 89 F9 E8 ?? ?? ?? ?? 48 83 C7 30 EB }
+        $seq6 = { 4C 8B 15 ?? ?? ?? ?? 4C 8B 0D ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 49 C1 C1 3A 49 29 C9 4D 31 D1 4D 01 F9 41 FF E1 }
+        $seq7 = { 48 83 EC 58 49 89 D0 4C 8B 11 48 8D 54 24 ?? 4D 85 D2 4C 8D 4C 24 ?? 75 ?? 48 83 C4 58 C3 }
+    condition:
+        2 of them
 }
 
 // ---- Windows_Trojan_WarmCookie.yar ----

@@ -1,6 +1,6 @@
 # Rule index
 
-Builds rules from `https://github.com/elastic/protections-artifacts.git` @ `418cfd9aaa89` and `https://github.com/magicsword-io/LOLDrivers.git` @ `39c70ca64ae9`, 2026-11-30.
+Builds rules from `https://github.com/elastic/protections-artifacts.git` @ `3da36660b7b5` and `https://github.com/magicsword-io/LOLDrivers.git` @ `a663ed081294`, 2026-12-07.
 
 Pass any `sigurl` below to `yara_file` or `yara_process`. One allowlist
 entry in agent options covers this whole tree.
@@ -23,7 +23,7 @@ entry in agent options covers this whole tree.
 
 | File | Rules | Size | sigurl |
 |---|---:|---:|---|
-| `linux/_all.yar` | 957 | 756 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/_all.yar` |
+| `linux/_all.yar` | 959 | 757 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/_all.yar` |
 | `linux/backdoor.yar` | 6 | 5 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/backdoor.yar` |
 | `linux/cryptominer.yar` | 128 | 91 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/cryptominer.yar` |
 | `linux/downloader.yar` | 1 | 1 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/downloader.yar` |
@@ -35,7 +35,7 @@ entry in agent options covers this whole tree.
 | `linux/ransomware.yar` | 28 | 24 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/ransomware.yar` |
 | `linux/rootkit.yar` | 27 | 34 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/rootkit.yar` |
 | `linux/shellcode.yar` | 8 | 6 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/shellcode.yar` |
-| `linux/trojan.yar` | 441 | 326 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/trojan.yar` |
+| `linux/trojan.yar` | 443 | 328 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/trojan.yar` |
 | `linux/virus.yar` | 5 | 4 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/virus.yar` |
 | `linux/webshell.yar` | 2 | 1 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/webshell.yar` |
 | `linux/worm.yar` | 4 | 3 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/worm.yar` |
@@ -44,7 +44,7 @@ entry in agent options covers this whole tree.
 
 | File | Rules | Size | sigurl |
 |---|---:|---:|---|
-| `windows/_all.yar` | 2072 | 2551 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/_all.yar` |
+| `windows/_all.yar` | 2080 | 2570 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/_all.yar` |
 | `windows/attacksimulation.yar` | 1 | 1 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/attacksimulation.yar` |
 | `windows/backdoor.yar` | 4 | 5 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/backdoor.yar` |
 | `windows/clickfraud.yar` | 1 | 1 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/clickfraud.yar` |
@@ -54,16 +54,16 @@ entry in agent options covers this whole tree.
 | `windows/hacktool.yar` | 79 | 91 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/hacktool.yar` |
 | `windows/infostealer.yar` | 5 | 5 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/infostealer.yar` |
 | `windows/loldrivers_maldriver.yar` | 344 | 160 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/loldrivers_maldriver.yar` |
-| `windows/loldrivers_vulndriver.yar` | 1983 | 938 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/loldrivers_vulndriver.yar` |
+| `windows/loldrivers_vulndriver.yar` | 1991 | 942 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/loldrivers_vulndriver.yar` |
 | `windows/packer.yar` | 1 | 1 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/packer.yar` |
 | `windows/pup.yar` | 3 | 3 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/pup.yar` |
 | `windows/ransomware.yar` | 99 | 106 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/ransomware.yar` |
 | `windows/remoteadmin.yar` | 1 | 1 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/remoteadmin.yar` |
 | `windows/rootkit.yar` | 103 | 140 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/rootkit.yar` |
 | `windows/shellcode.yar` | 6 | 5 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/shellcode.yar` |
-| `windows/trojan.yar` | 519 | 536 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/trojan.yar` |
+| `windows/trojan.yar` | 528 | 557 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/trojan.yar` |
 | `windows/virus.yar` | 3 | 3 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/virus.yar` |
-| `windows/vulndriver.yar` | 857 | 1330 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/vulndriver.yar` |
+| `windows/vulndriver.yar` | 856 | 1329 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/vulndriver.yar` |
 | `windows/wiper.yar` | 4 | 4 KB | `https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/wiper.yar` |
 
 ## multi

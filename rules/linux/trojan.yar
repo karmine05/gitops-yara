@@ -4,9 +4,9 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/trojan.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
- * Commit:    418cfd9aaa89ffc4b6a55e3d01c384facf4fd548
- * Generated: 2026-11-30
- * Rules:     441   Upstream files: 94
+ * Commit:    3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
+ * Generated: 2026-12-07
+ * Rules:     443   Upstream files: 96
  *
  * Upstream rules are licensed under the Elastic License 2.0.
  * See LICENSE-NOTICE.md. Rules are redistributed unmodified.
@@ -6425,6 +6425,27 @@ rule Linux_Trojan_Mumblehard_523450aa {
         all of them
 }
 
+// ---- Linux_Trojan_Netns.yar ----
+rule Linux_Trojan_Netns_c94a4b17 {
+    meta:
+        author = "Elastic Security"
+        id = "c94a4b17-9257-4274-b35b-f6d582500e3b"
+        fingerprint = "1ddc868927fac5630fbfdf12c2e1fb191cb13fa0edaa41cb7f2d134dc35cc8a2"
+        creation_date = "2026-11-11"
+        last_modified = "2026-11-30"
+        threat_name = "Linux.Trojan.Netns"
+        reference_sample = "df8ab6fd699e6ae90e63e9696bae8f01342708bafc2ed88af414337e4f237194"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "linux"
+    strings:
+        $a1 = { 66 89 85 ?? ?? ?? ?? 48 C7 85 ?? ?? ?? ?? 08 07 00 00 48 C7 85 ?? ?? ?? ?? 00 00 00 00 48 8D 95 ?? ?? ?? ?? 8B 85 ?? ?? ?? ?? 41 B8 10 00 00 00 48 89 D1 BA 14 00 00 00 BE 01 00 00 00 89 C7 E8 }
+    condition:
+        all of them
+}
+
 // ---- Linux_Trojan_Ngioweb.yar ----
 rule Linux_Trojan_Ngioweb_8bd3002c {
     meta:
@@ -7191,6 +7212,26 @@ rule Linux_Trojan_Sambashell_f423755d {
         os = "linux"
     strings:
         $a = { 00 01 00 00 00 FC 0E 00 00 FC 1E 00 00 FC 1E 00 00 74 28 00 00 }
+    condition:
+        all of them
+}
+
+// ---- Linux_Trojan_Sansar.yar ----
+rule Linux_Trojan_Sansar_11eea454 {
+    meta:
+        author = "Elastic Security"
+        id = "11eea454-f727-48e4-bdd9-90180030f467"
+        fingerprint = "d77326708fcfbd6aa6edeb1f5f25188be4540a38f542e5e5b57ba940919dfa6b"
+        creation_date = "2026-11-11"
+        last_modified = "2026-11-30"
+        threat_name = "Linux.Trojan.Sansar"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "linux"
+    strings:
+        $a1 = { 8A 0A 88 4C 24 ?? 44 8A 5C 24 ?? 8D 48 01 44 89 DB D2 EB 34 07 89 C1 41 D2 E3 41 08 DB 89 F0 83 E0 1F 46 32 1C 10 44 88 1C 37 48 FF C6 48 FF C2 }
     condition:
         all of them
 }

@@ -4,9 +4,9 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/vulndriver.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
- * Commit:    418cfd9aaa89ffc4b6a55e3d01c384facf4fd548
- * Generated: 2026-11-30
- * Rules:     857   Upstream files: 351
+ * Commit:    3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
+ * Generated: 2026-12-07
+ * Rules:     856   Upstream files: 351
  *
  * Upstream rules are licensed under the Elastic License 2.0.
  * See LICENSE-NOTICE.md. Rules are redistributed unmodified.
@@ -1198,10 +1198,10 @@ rule Windows_VulnDriver_AsUpIO_beb325a3 {
         id = "beb325a3-50bc-435f-bb3a-c023e1cf0a45"
         fingerprint = "df15c0196a6e45d3608bf457e5954cde14cc46379c51d8373a1737d9f5810667"
         creation_date = "2024-03-11"
-        last_modified = "2026-06-25"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.AsUpIO"
         reference_sample = "b9a4e40a5d80fedd1037eaed958f9f9efed41eb01ada73d51b5dcd86e27e0cbf"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"
@@ -3749,12 +3749,12 @@ rule Windows_VulnDriver_CCProtect_0d3ee86f {
         id = "0d3ee86f-c15e-4f6c-ae2c-56e309b20519"
         fingerprint = "84812f5aada840c4a0ae96a5a269a48cec215927211227bd362bed7e143e37eb"
         creation_date = "2024-09-09"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.CCProtect"
         reference_sample = "5f0cfe8357bb52b45068ddbac053e32bc38e6cb5e086746f5402657b0a5cfb1c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -6348,10 +6348,10 @@ rule Windows_VulnDriver_EchoDrv_d17ff31c {
         id = "d17ff31c-59d1-4bea-be25-c6f7fe2b8c7b"
         fingerprint = "dcf828c8db88580faeaa78f4bcda5a01ff4e710cb3e1e0912a99665831a070b4"
         creation_date = "2023-10-31"
-        last_modified = "2023-11-03"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.EchoDrv"
         reference_sample = "ea3c5569405ed02ec24298534a983bcb5de113c18bc3fd01a4dd0b5839cd17b9"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"
@@ -6360,28 +6360,6 @@ rule Windows_VulnDriver_EchoDrv_d17ff31c {
         $str1 = "D:\\WACATACC\\Projects\\Programs\\Echo\\x64\\Release\\echo-driver.pdb"
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $str1
-}
-
-rule Windows_VulnDriver_EchoDrv_b8114f4d {
-    meta:
-        author = "Elastic Security"
-        id = "b8114f4d-81c5-49dd-843e-9ba1b5b22642"
-        fingerprint = "97df9f848d1b6f661fceb33da71e4be626f666094664e7104a471cb19b560c99"
-        creation_date = "2026-07-26"
-        last_modified = "2026-08-11"
-        description = "Subject: Microsoft Windows Hardware Compatibility Publisher"
-        threat_name = "Windows.VulnDriver.EchoDrv"
-        reference_sample = "a41e9bb037cf1dc2237659b1158f0ed4e49b752b2f9dae4cc310933a9d1f1e47"
-        severity = 50
-        arch_context = "x86"
-        scan_context = "file"
-        license = "Elastic License v2"
-        os = "windows"
-    strings:
-        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
-        $str1 = "W:\\Projects\\Programs\\Echo\x64\\Release\\echo-driver.pdb"
-    condition:
-        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
 }
 
 // ---- Windows_VulnDriver_ElRawDisk.yar ----
@@ -6660,13 +6638,13 @@ rule Windows_VulnDriver_EnCase_4387da30 {
         id = "4387da30-0ad8-448f-9989-23df2b354307"
         fingerprint = "41889615b74418ff41b28d05084809af7d9fb3bade6959fde0459924b0c5678a"
         creation_date = "2026-02-09"
-        last_modified = "2026-07-29"
+        last_modified = "2026-11-10"
         description = "Subject: Guidance Software Inc., Name: EnPortv.sys, Version: 1.56.0.0, Product Name: EnCase Driver"
         threat_name = "Windows.VulnDriver.EnCase"
         reference_sample = "3111f4d7d4fac55103453c4c8adb742def007b96b7c8ed265347df97137fbee0"
         severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -7187,10 +7165,10 @@ rule Windows_VulnDriver_Fileseclab_4a21229a {
         id = "4a21229a-8847-4909-b3cd-69b4078a4825"
         fingerprint = "dcbdbd375bae3d9206a82bbffa9f803492ed9588333075d93fad4b9f3261be7b"
         creation_date = "2024-03-05"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.Fileseclab"
         reference_sample = "ae55a0e93e5ef3948adecf20fa55b0f555dcf40589917a5bfbaa732075f0cc12"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"
@@ -8768,12 +8746,12 @@ rule Windows_VulnDriver_HrSword_15b431ee {
         id = "15b431ee-2597-44b1-bf33-4fb4b614bb10"
         fingerprint = "7e907d2f13c11c18063c3aa74c46f06bf7aa5ca4cb79193ca985e65eac1697f1"
         creation_date = "2023-05-25"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.HrSword"
         reference_sample = "272e934cec4a84ab92b2bccb98539d73542ea9184960a2c9923d4edc667f4d4f"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -10623,14 +10601,14 @@ rule Windows_VulnDriver_IoBitMalwareFighter_09a63a44 {
         id = "09a63a44-13c1-4e9c-bf2c-2a6c5d3ef444"
         fingerprint = "3b8f322a15ca0a70fad6be96a16b1dfee101b3cd0f8a906a2724d0e679288efd"
         creation_date = "2026-02-26"
-        last_modified = "2026-07-20"
+        last_modified = "2026-11-10"
         description = "Subject: IObit CO., LTD, Name: ForceDelete.sys, Version: 7.0.0.5, Product Name: IObit Malware Fighter"
         threat_name = "Windows.VulnDriver.IoBitMalwareFighter"
         reference = "https://github.com/xM0kht4r/VEN0m-Ransomware"
         reference_sample = "ef4e4b88df24825dbf4e7131e71a41002715d38b7a8c0c432aa936c854152ef3"
         severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -10649,7 +10627,7 @@ rule Windows_VulnDriver_IoBitUnlocker_defb90fd {
         id = "defb90fd-d2ac-4168-b248-f698b590a63f"
         fingerprint = "a2015ef9d0f3f5de47cd5c9a64953aef7a860d5cbd7e176df601c67c89294e4f"
         creation_date = "2023-07-25"
-        last_modified = "2023-07-25"
+        last_modified = "2026-11-10"
         description = "Name: IObitUnlocker.sys, Version: 1.0.X.Y to 1.3.X.Y"
         threat_name = "Windows.VulnDriver.IoBitUnlocker"
         reference = "https://theevilbit.github.io/posts/iobit_unlocker_lpe/"
@@ -11865,11 +11843,11 @@ rule Windows_VulnDriver_LenovoDiag_e7e5a5fc {
         id = "e7e5a5fc-e23e-4b16-acb0-c7994e44d1b1"
         fingerprint = "394994fa4f92a95952fe385a94e3e57ef1ceaaefdf6e7f819c274809433706ae"
         creation_date = "2022-11-09"
-        last_modified = "2026-07-20"
+        last_modified = "2026-11-10"
         description = "Name: LenovoDiagnosticsDriver.sys, Version: <= 1.65535.65535.65535"
         threat_name = "Windows.VulnDriver.LenovoDiag"
         reference_sample = "f05b1ee9e2f6ab704b8919d5071becbce6f9d0f9d0ba32a460c41d5272134abe"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"
@@ -12167,7 +12145,7 @@ rule Windows_VulnDriver_MarvinHW_37326842 {
         description = "Subject: Marvin Test Solutions, Inc., Name: HW.sys, Version: 4.9.8.0"
         threat_name = "Windows.VulnDriver.MarvinHW"
         reference_sample = "6a4875ae86131a594019dec4abd46ac6ba47e57a88287b814d07d929858fe3e5"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"
@@ -12363,7 +12341,7 @@ rule Windows_VulnDriver_Mhyprot_26214176 {
         description = "Subject: miHoYo Co.,Ltd., Version: 1.0.0.0"
         threat_name = "Windows.VulnDriver.Mhyprot"
         reference_sample = "509628b6d16d2428031311d7bd2add8d5f5160e9ecc0cd909f1e82bbbb3234d6"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"
@@ -13244,11 +13222,11 @@ rule Windows_VulnDriver_NeoVMDrv_56809715 {
         id = "56809715-3f45-40f2-8e8f-fbfa0fc46dc0"
         fingerprint = "e0287d50f9ad6bafc29bec73d539771c38e8a42c9ee036b27132ab7e7439d3fe"
         creation_date = "2026-08-06"
-        last_modified = "2026-08-17"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.NeoVMDrv"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -15928,12 +15906,12 @@ rule Windows_VulnDriver_RentDrv_b6711b6b {
         id = "b6711b6b-50c6-4859-9098-454ac8c86708"
         fingerprint = "241bb2c74d62bb29f09982b87fda4df93d2975db67ebd7831d632fafc8d8a126"
         creation_date = "2024-08-19"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.RentDrv"
         reference_sample = "9165d4f3036919a96b86d24b64d75d692802c7513f2b3054b20be40c212240a5"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -17044,13 +17022,13 @@ rule Windows_VulnDriver_Segurazo_955f5c75 {
         id = "955f5c75-cf8f-41c6-b029-d3d778e43d6a"
         fingerprint = "5a2d7a5e785b1bec6d2e2ad9d1ebe238e20b31815294f1d595ea9963612a24cc"
         creation_date = "2026-09-09"
-        last_modified = "2026-09-28"
+        last_modified = "2026-11-10"
         description = "Segurazo kernel driver with exposed IOCTL for process termination (0x999920DF)"
         threat_name = "Windows.VulnDriver.Segurazo"
         reference_sample = "9c84c22000de947c0551c46f04a1ee6f1e8d412aa3eefeb4533d13d144dbf583"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -18572,12 +18550,12 @@ rule Windows_VulnDriver_ThreatFire_cbe7ac92 {
         id = "cbe7ac92-062e-4781-b46b-71eb5096ca6b"
         fingerprint = "db3932950c8db0b145b0995fa90753ddded4ce1c89f891dce9b0e51a95157dc8"
         creation_date = "2024-08-19"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.ThreatFire"
         reference_sample = "1c1a4ca2cbac9fe5954763a20aeb82da9b10d028824f42fff071503dcbe15856"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -19018,12 +18996,12 @@ rule Windows_VulnDriver_TrueSight_7429ac81 {
         id = "7429ac81-04d5-4946-9fff-abe7be98fc4d"
         fingerprint = "775137e1f402f347504377eb86aa95a522e50237fa3b09db4f11def2af24b609"
         creation_date = "2024-06-21"
-        last_modified = "2024-09-09"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.TrueSight"
         reference_sample = "bfc2ef3b404294fe2fa05a8b71c7f786b58519175b7202a69fe30f45e607ff1c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -19894,12 +19872,12 @@ rule Windows_VulnDriver_WatchDog_879e37e1 {
         id = "879e37e1-813f-4778-9dce-c5317f57e288"
         fingerprint = "8ff917baccb5fb6fbc0e6da9172609a9da38d558780f5fe9acf61da3d81066a7"
         creation_date = "2025-09-02"
-        last_modified = "2026-07-29"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.WatchDog"
         reference_sample = "5af1dae21425dda8311a2044209c308525135e1733eeff5dd20649946c6e054c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:
@@ -21044,12 +21022,12 @@ rule Windows_VulnDriver_Zam_7c86d260 {
         id = "7c86d260-c571-4e99-83f9-5cd259e5c32e"
         fingerprint = "d1477b02d821893a5871c59a3c6c2c91e226daed9aa7f04a2c6f893fac05d419"
         creation_date = "2024-07-16"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.Zam"
         reference_sample = "6f55c148bb27c14408cf0f16f344abcd63539174ac855e510a42d78cfaec451c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

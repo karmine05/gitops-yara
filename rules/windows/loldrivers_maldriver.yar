@@ -4,8 +4,8 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/loldrivers_maldriver.yar
  * Source:    https://github.com/magicsword-io/LOLDrivers.git
- * Commit:    39c70ca64ae9b66650e2c50e011eec6f7354e9cf
- * Generated: 2026-11-30
+ * Commit:    a663ed081294283ebe979ff2eea8f35cb4ded324
+ * Generated: 2026-12-07
  * Rules:     344   Upstream files: 1
  *
  * LOLDrivers rules are licensed under Apache-2.0.
