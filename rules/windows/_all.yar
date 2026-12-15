@@ -4,9 +4,9 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/_all.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
- * Commit:    3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
- * Generated: 2026-12-07
- * Rules:     2080   Upstream files: 763
+ * Commit:    7e5ed1dd70919e609e8a48f579406b1ba9f8fe40
+ * Generated: 2026-12-15
+ * Rules:     2154   Upstream files: 775
  *
  * Upstream rules are licensed under the Elastic License 2.0.
  * See LICENSE-NOTICE.md. Rules are redistributed unmodified.
@@ -12793,6 +12793,50 @@ rule Windows_Rootkit_Generic_a603e6d2 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
 }
 
+rule Windows_Rootkit_Generic_75b3942b {
+    meta:
+        author = "Elastic Security"
+        id = "75b3942b-8a03-452c-b215-2912c8a12182"
+        fingerprint = "f2bac86df8a4dda987c9971289c01b309b6eaffdd71ca920679437202d392f47"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher"
+        threat_name = "Windows.Rootkit.Generic"
+        reference_sample = "7b267455854a4353320b13306da18f9d784b8b3db2ca0912e2b62f95a791a32b"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $str1 = "MemLoaderCustomize.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
+}
+
+rule Windows_Rootkit_Generic_c80bd701 {
+    meta:
+        author = "Elastic Security"
+        id = "c80bd701-d364-472a-afae-c4105eb0cc40"
+        fingerprint = "27cb61cad291ad6d2de75f86ff3c7f5d802740fe3be93b2f02f542c7f2550ac0"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher"
+        threat_name = "Windows.Rootkit.Generic"
+        reference_sample = "81fbcacbc28001909391dbdafd9854ca997befa38dee4f2d9e8fbdbd00bc3723"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $str1 = "rksafe.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
+}
+
 // ---- Windows_Rootkit_HuaNanXingfaElectronicEq.yar ----
 rule Windows_Rootkit_HuaNanXingfaElectronicEq_45f0e147 {
     meta:
@@ -19586,6 +19630,32 @@ rule Windows_Trojan_Guloader_2f1e44c8 {
         2 of them
 }
 
+rule Windows_Trojan_Guloader_db068e6f {
+    meta:
+        author = "Elastic Security"
+        id = "db068e6f-6466-4400-9147-6cbe091af529"
+        fingerprint = "bf8532b6dc0c2bc01ebe5aee1e25ba11771b7432c69b71487543ac50da2886b5"
+        creation_date = "2026-11-17"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.Guloader"
+        reference = "https://www.elastic.co/security-labs/getting-gooey-with-guloader-downloader"
+        reference_sample = "401085bf5e1f89e51123a954004a89aa019bbf1304d0a3131c0888e5361f06d9"
+        severity = 100
+        arch_context = "x86, arm64"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $hash_loop = { C1 E0 05 [0-4] 01 D8 0F B6 0E 01 C8 35 ?? ?? ?? ?? 46 80 3E 00 75 ?? C2 04 00 }
+        $gate32 = { 89 E0 83 C4 06 FF 28 }
+        $debug_spin = { 38 08 74 03 90 EB FD }
+        $syscall = { 49 89 CA 0F 05 }
+        $peb = { 65 48 8B 00 48 B9 }
+        $veh = { 8B 44 24 04 ?? ?? 8B 10 ?? ?? 8B 12 }
+    condition:
+        4 of them
+}
+
 // ---- Windows_Trojan_Hancitor.yar ----
 rule Windows_Trojan_Hancitor_6738d84a {
     meta:
@@ -20610,6 +20680,28 @@ rule Windows_Trojan_LegionLoader_a00bfc62 {
         $a = { 45 0F B6 02 4D 8D 52 01 44 33 C0 41 FF C3 41 8B C0 41 D1 E8 83 E0 01 F7 D8 }
         $b = { 8D 43 01 0F B6 C8 48 8D 7F 01 8B D9 0F B6 14 0C 42 8D 04 02 44 0F B6 C0 }
         $c = { 6E 6F 6E 20 65 73 74 20 68 6F 6D 6F 2E 20 41 20 72 65 70 65 61 74 20 6E 65 63 65 73 73 65 20 65 73 74 2E }
+    condition:
+        2 of them
+}
+
+rule Windows_Trojan_LegionLoader_2677874b {
+    meta:
+        author = "Elastic Security"
+        id = "2677874b-6ae3-4d8e-8770-edec8485fa3a"
+        fingerprint = "9dae82e9d5ce4e03cda095461278fed66bc90b586ae91320d5ed828d08548454"
+        creation_date = "2026-11-18"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.LegionLoader"
+        reference_sample = "dd2b63fa5b935a2fca4112e37fb57632aa80c8b0f3ac60bf16d9022f66cf7f96"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a = { 48 8B 44 24 20 83 78 10 04 75 20 48 8B 44 24 20 8B 40 08 41 B9 10 00 00 00 4C 8B 44 24 70 8B D0 48 8B 4C 24 28 }
+        $b = { 48 8B 44 24 28 48 8B 4C 24 48 8B 49 04 89 48 08 48 8B 44 24 28 48 8B 4C 24 48 8B 09 89 48 10 48 8B 44 24 28 48 8B 4C 24 48 8B 49 04 89 48 0C }
+        $c = { 48 83 EC 28 4C 8D 0D ED FF FF FF 4C 8D 05 CE FF FF FF 33 D2 33 C9 FF 15 D4 FF FF FF 33 C0 48 83 C4 28 C3 }
     condition:
         2 of them
 }
@@ -23456,6 +23548,34 @@ rule Windows_Trojan_Remus_7a39fb15 {
         2 of them
 }
 
+rule Windows_Trojan_Remus_65396083 {
+    meta:
+        author = "Elastic Security"
+        id = "65396083-d0db-44ef-b394-dfddc4d25586"
+        fingerprint = "fc12d8c9abc93d20f343200e68c7e6254959b523a5b15c2c82482e148aee8d84"
+        creation_date = "2026-11-16"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.Remus"
+        reference_sample = "364b0e2b14abd1587f699f0ca719dc774a5ae4bc9f909317c89d42e1d2cf48a3"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = { 84 1B 10 48 D3 FA F7 E2 C3 C8 3D A2 25 D6 13 74 D6 23 E3 19 69 0F 33 EA 7A 6B BE 35 2B F2 EC F8 }
+        $b1 = { 41 FF ?? 75 ?? 44 0F B7 ?? 02 48 83 C1 02 66 45 85 ?? 75 }
+        $b2 = { 65 48 8B 10 31 C0 85 C9 0F 94 C0 4C 8D 05 ?? ?? ?? ?? 41 FF 24 C0 4C 8B ?? 18 49 83 ?? 10 31 C0 }
+        $b3 = { 65 48 8B 18 31 C0 85 F6 0F 94 C0 48 8D 0D ?? ?? ?? ?? FF 24 C1 48 8B 43 18 48 83 C0 10 31 FF }
+        $b4 = { 66 31 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 41 B8 00 08 00 00 FF D0 }
+        $b5 = { 66 89 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 FF D0 }
+        $b6 = { 66 89 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 41 B8 00 08 00 00 FF D0 }
+        $b7 = { 66 89 54 4C ?? FF 44 24 ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 FF D0 }
+        $b8 = { 44 89 C0 D1 E8 41 83 E0 01 41 F7 D8 41 21 D0 41 31 C0 45 89 C1 41 D1 E9 41 83 E0 01 41 F7 D8 41 21 D0 44 89 C0 44 31 C8 44 0F B7 01 48 83 C1 02 66 45 85 C0 0F 85 ?? ?? ?? ?? F7 D0 59 C3 }
+    condition:
+        $a1 and 2 of ($b*)
+}
+
 // ---- Windows_Trojan_RevStealer.yar ----
 rule Windows_Trojan_RevStealer_efc8ff20 {
     meta:
@@ -23893,6 +24013,34 @@ rule Windows_Trojan_SalatStealer_03d2a4ee {
         $a5 = "salat/screenshot.CaptureRect" ascii fullword
     condition:
         all of them
+}
+
+rule Windows_Trojan_SalatStealer_cdaa25e6 {
+    meta:
+        author = "Elastic Security"
+        id = "cdaa25e6-bf1e-4324-a134-8f6a7b358204"
+        fingerprint = "a5336f43cebea44fedabccf3515ae1e294cc4af7340ab1d589c574665d1d29a9"
+        creation_date = "2026-11-10"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.SalatStealer"
+        reference_sample = "8eb29131d1446ae252e7cb98ab45cc65869b30e3e18c3e06f9e9a315a9862f91"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = "OpusElvMigrate"
+        $a2 = "OpusUpdate"
+        $a3 = "opus-installscript"
+        $a4 = "User-Agent: salat/2.0"
+        $b1 = "Clients/DiscordTokens.txt"
+        $b2 = "Clients/SteamTokens.txt"
+        $b3 = "[crypto] zipping wallets"
+        $b4 = "src/makelog/invdump/elevator.rs"
+        $b5 = "get_chrome(root)"
+    condition:
+        2 of ($a*) and 2 of ($b*)
 }
 
 // ---- Windows_Trojan_ServHelper.yar ----
@@ -27329,6 +27477,57 @@ rule Windows_VulnDriver_360Hvm64_bf27076b {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
 }
 
+// ---- Windows_VulnDriver_360TotalSecurity.yar ----
+rule Windows_VulnDriver_360TotalSecurity_eb97a62a {
+    meta:
+        author = "Elastic Security"
+        id = "eb97a62a-6a29-4103-b59e-706b8e124dcf"
+        fingerprint = "26d4e96485ea0619225b83ac2e6f71c5cb44716901e6995985780cfe3d453481"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 2.1.0.1463"
+        threat_name = "Windows.VulnDriver.360TotalSecurity"
+        reference_sample = "08b9b779132fe1de4eaa653005cb448c7efec4dae1acb036ad8ead0083f47880"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 33 00 36 00 30 00 42 00 6F 00 78 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x02-\x02][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x04]|[\x00-\xb6][\x05-\x05])[\x00-\x00][\x00-\x00]|[\x01-\x01][\x00-\x00][\x02-\x02][\x00-\x00][\xb7-\xb7][\x05-\x05][\x00-\x00][\x00-\x00])/
+        $str1 = "360Box64.pdb"
+        $str2 = "360Box64" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_360TotalSecurity_7c583db4 {
+    meta:
+        author = "Elastic Security"
+        id = "7c583db4-3ec3-4f43-83c8-91baa657a1e9"
+        fingerprint = "38d8aac4614db9544efd3ec0c0e87f1657c69ba4a4aba1f3b8e5962196d9748d"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 6.9.1.2719"
+        threat_name = "Windows.VulnDriver.360TotalSecurity"
+        reference_sample = "1c738be5e36be196c23c0d092ed1dd2e81b00158475e0f361105e0cdc9726d0c"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 33 00 36 00 30 00 46 00 73 00 46 00 6C 00 74 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x08][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x09-\x09][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x09-\x09][\x00-\x00][\x06-\x06][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x09]|[\x00-\x9e][\x0a-\x0a])[\x01-\x01][\x00-\x00]|[\x09-\x09][\x00-\x00][\x06-\x06][\x00-\x00][\x9f-\x9f][\x0a-\x0a][\x01-\x01][\x00-\x00])/
+        $str1 = "360FsFlt.pdb"
+        $str2 = "360 Total Security" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
 // ---- Windows_VulnDriver_360netmon.yar ----
 rule Windows_VulnDriver_360netmon_cd62545a {
     meta:
@@ -27399,6 +27598,30 @@ rule Windows_VulnDriver_AIDA64_85f0aea6 {
         $str2 = "\\DosDevices\\AIDA64Driver" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1 and $str2
+}
+
+rule Windows_VulnDriver_AIDA64_d51bc10f {
+    meta:
+        author = "Elastic Security"
+        id = "d51bc10f-e6a4-40e8-9e7c-14b0786ac9aa"
+        fingerprint = "3a933daacd2efccf8607bf694e2d59df041d01c2f2206b7bd3cc5b80c6c4a4e0"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: FinalWire"
+        threat_name = "Windows.VulnDriver.AIDA64"
+        reference_sample = "33bc9a17a0909e32a3ae7e6f089b7f050591dd6f3f7a8172575606bec01889ef"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 46 69 6E 61 6C 57 69 72 65 }
+        $str1 = "LLKD.pdb"
+        $seq1 = { 41 C7 44 24 30 3E 00 00 C0 E9 43 28 00 00 C7 42 30 0D 00 00 C0 E9 37 28 00 00 44 3B EB 74 32 8B 0E E8 6E F3 FF FF 3B C3 74 0E 41 C7 44 24 30 0D 00 00 C0 E9 19 28 00 00 0F B7 16 EC 0F B6 C8 89 4E 04 4D 89 6C 24 38 41 89 5C 24 30 E9 00 28 00 00 }
+        $seq2 = { 48 89 5C 24 08 57 48 83 EC 30 48 8B F9 48 8D 15 28 07 00 00 48 8D 4C 24 20 FF 15 6D 09 00 00 48 8D 1D 1E 1A 00 00 48 83 7B F8 00 74 17 48 8B 0B BA 04 00 00 00 FF 15 81 09 00 00 48 83 63 F8 00 48 83 23 00 }
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1 and $seq1 and $seq2
 }
 
 // ---- Windows_VulnDriver_ALSysIO.yar ----
@@ -27547,6 +27770,29 @@ rule Windows_VulnDriver_ALSysIO64_befe8759 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
+rule Windows_VulnDriver_ALSysIO64_ee24c714 {
+    meta:
+        author = "Elastic Security"
+        id = "ee24c714-c395-4f88-b0a0-b290750dd709"
+        fingerprint = "76ca378b0a9bb568de7792e905088e613e4c40002ee06ff8710483e7d9ff8c3b"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: ALSysIO.sys, Version: <= 2.0.7.0"
+        threat_name = "Windows.VulnDriver.ALSysIO64"
+        reference_sample = "d720ee745f777ac99741feb199bbbf53920183aa77b95745278caccc985c105a"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 41 00 4C 00 53 00 79 00 73 00 49 00 4F 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x06][\x00-\x00]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x07-\x07][\x00-\x00])/
+        $str1 = "ALSysIO64.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1
+}
+
 // ---- Windows_VulnDriver_AMD.yar ----
 rule Windows_VulnDriver_AMD_f780a65b {
     meta:
@@ -27666,6 +27912,84 @@ rule Windows_VulnDriver_AMD_56ed3bd0 {
         $str3 = "the AMD driver to access CPU registers" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_AMD_265d91dc {
+    meta:
+        author = "Elastic Security"
+        id = "265d91dc-fa3d-4754-ab22-3dcf6faada9b"
+        fingerprint = "9bdd46776432e21d44f27ffb1249676d9fbab31f480a0737abfd61da816da1c2"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Advanced Micro Devices, Inc., Version: <= 9.0.0.4"
+        threat_name = "Windows.VulnDriver.AMD"
+        reference_sample = "1c188041dc8e425a1fff057a3f1433ea306085483337aafeaf24980eb6fc0ac9"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 64 76 61 6E 63 65 64 20 4D 69 63 72 6F 20 44 65 76 69 63 65 73 2C 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 61 00 74 00 69 00 64 00 73 00 6D 00 78 00 78 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x08][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x09-\x09][\x00-\x00][\x00-\x03][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x09-\x09][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "IOCTL_SIOCTL_ATIF_SURPRISEUNDOCK_SUPPORTED"
+        $str2 = "IOCTL_DCMDRVR_READ_RIO_ROMBUFFER"
+        $str3 = "ATI DSM Dynamic Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_AMD_7b0f2cdb {
+    meta:
+        author = "Elastic Security"
+        id = "7b0f2cdb-b859-4677-8c38-f879671073c8"
+        fingerprint = "410316f0be2eb6a0480a23b4507df5f024ff8b853fa7906aa11211460d6a3058"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Advanced Micro Devices Inc., Version: <= 1.7.16.219"
+        threat_name = "Windows.VulnDriver.AMD"
+        reference_sample = "891007bc9f3b55ae168fa60ccbb831ccdb5dce4da4a591d000806d5a2c6115c3"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 64 76 61 6E 63 65 64 20 4D 69 63 72 6F 20 44 65 76 69 63 65 73 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 61 00 6D 00 64 00 74 00 6F 00 6F 00 6C 00 73 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x06][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x07-\x07][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x0f][\x00-\x00]|[\x07-\x07][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xda][\x00-\x00][\x10-\x10][\x00-\x00]|[\x07-\x07][\x00-\x00][\x01-\x01][\x00-\x00][\xdb-\xdb][\x00-\x00][\x10-\x10][\x00-\x00])/
+        $str1 = "amdtools64.pdb"
+        $str2 = "AMD Tools Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_AMD_c6f2558b {
+    meta:
+        author = "Elastic Security"
+        id = "c6f2558b-a740-4bc5-b8ae-52d574123c4f"
+        fingerprint = "b2ab97e5af478173f1b92e15a2de76fa63a9511bdd164e435174de2e0b05b436"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Advanced Micro Devices INC., Version: <= 1.8.0.0"
+        threat_name = "Windows.VulnDriver.AMD"
+        reference_sample = "972f286eced30a038d62d18f0a08065ebb50647c3dea1422d5eaa6c4b2a6f04d"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 64 76 61 6E 63 65 64 20 4D 69 63 72 6F 20 44 65 76 69 63 65 73 20 49 4E 43 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 41 00 4D 00 44 00 52 00 79 00 7A 00 65 00 6E 00 4D 00 61 00 73 00 74 00 65 00 72 00 44 00 72 00 69 00 76 00 65 00 72 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x07][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x08-\x08][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "AMDRyzenMasterDriver.pdb"
+        $str2 = "IOCTL_WRITE_FUNCTION0"
+        $str3 = "IOCTL_WRITE_FUNCTION1"
+        $str4 = "AMD Ryzen Master Service Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
 }
 
 // ---- Windows_VulnDriver_AMI.yar ----
@@ -27792,6 +28116,32 @@ rule Windows_VulnDriver_ASMMap_30f56a96 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
 }
 
+rule Windows_VulnDriver_ASMMap_d23f1d9d {
+    meta:
+        author = "Elastic Security"
+        id = "d23f1d9d-49a2-49ca-bfcf-2c02fc9f18c3"
+        fingerprint = "8c1bc43035936bca71e2e616fd2fe0da0f2d002e1499be921243edc2d731e50c"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 1.0.9.1"
+        threat_name = "Windows.VulnDriver.ASMMap"
+        reference_sample = "003326a58256a5bf9912a0b4f6f39295c2909596b33c3837a0c85c7ba7523e14"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 61 00 73 00 6D 00 6D 00 61 00 70 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x08][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x09-\x09][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x09-\x09][\x00-\x00])/
+        $str1 = "ASMMAP64.pdb"
+        $str2 = "ATK Generic Function Service" wide
+        $str3 = "Memory mapping Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_ATHpExNt.yar ----
 rule Windows_VulnDriver_ATHpExNt_1738382c {
     meta:
@@ -27864,6 +28214,29 @@ rule Windows_VulnDriver_ATSZIO_47d07464 {
         $str2 = "ATSZIO Driver" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_ATSZIO_3a74dc36 {
+    meta:
+        author = "Elastic Security"
+        id = "3a74dc36-1a3b-4308-b37a-51c93d549978"
+        fingerprint = "87c4106a3948059d6a30de666c918f00a5397053cf5a98ad1c8c45a23b5fc3aa"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: ASUSTeK COMPUTER INC."
+        threat_name = "Windows.VulnDriver.ATSZIO"
+        reference_sample = "ecb4b15a847e888d36ca4e317a5d1d8963a305cc9705896a7a6d3769697d9f2d"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 53 55 53 54 65 4B 20 43 4F 4D 50 55 54 45 52 20 49 4E 43 2E }
+        $str1 = "ATSZIO_x64.pdb"
+        $seq1 = { 48 89 BC 24 F8 00 00 00 48 8D 8C 24 B0 00 00 00 83 48 30 04 48 8B 44 24 50 48 8B 78 40 48 89 07 0F 10 44 24 60 48 C7 47 30 00 00 00 00 0F 11 47 08 FF 15 4A A0 FF FF 48 8D 57 30 48 8D 8C 24 B0 00 00 00 FF 15 F8 9E FF FF 48 89 47 28 48 85 C0 75 15 }
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1 and $seq1
 }
 
 // ---- Windows_VulnDriver_AceBase.yar ----
@@ -30058,6 +30431,30 @@ rule Windows_VulnDriver_Atools2_9f173b60 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
 }
 
+rule Windows_VulnDriver_Atools2_98001a17 {
+    meta:
+        author = "Elastic Security"
+        id = "98001a17-e24a-4566-8ddf-3369ebaf0a0b"
+        fingerprint = "20a556aee42199baf79c2bb85b252f13f9f8b53f67262d3df1a48a4f15451082"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Antiy Labs, Version: <= 2.0.26.819"
+        threat_name = "Windows.VulnDriver.Atools2"
+        reference_sample = "f85af685660a28e3cd18e2c9ef6b1fbb440ae0c5934e625e8a055e1f158c3e56"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 6E 74 69 79 20 4C 61 62 73 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 41 00 74 00 6F 00 6F 00 6C 00 73 00 32 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x19][\x00-\x00]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x02]|[\x00-\x32][\x03-\x03])[\x1a-\x1a][\x00-\x00]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x33-\x33][\x03-\x03][\x1a-\x1a][\x00-\x00])/
+        $str1 = "Kernel Call Services" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
+}
+
 // ---- Windows_VulnDriver_Avalue.yar ----
 rule Windows_VulnDriver_Avalue_f3299506 {
     meta:
@@ -30451,6 +30848,32 @@ rule Windows_VulnDriver_Avast_c4f8f98f {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Avast_c0e9795a {
+    meta:
+        author = "Elastic Security"
+        id = "c0e9795a-930d-41e2-a7fd-500cc4753857"
+        fingerprint = "4f73006c86770ed80e5f4f047f67ff7e76e4c8a9c9f0cc619cb4828079219733"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: AVG Technologies USA, LLC, Version: <= 21.4.237.0"
+        threat_name = "Windows.VulnDriver.Avast"
+        reference_sample = "421cb64792a32ce79db7c8c07db4fb58bf105e58a7acf3cf1e6b5135e37795cf"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 56 47 20 54 65 63 68 6E 6F 6C 6F 67 69 65 73 20 55 53 41 2C 20 4C 4C 43 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 61 00 73 00 77 00 41 00 72 00 50 00 6F 00 74 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x14][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x03][\x00-\x00][\x15-\x15][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x04-\x04][\x00-\x00][\x15-\x15][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xec][\x00-\x00]|[\x04-\x04][\x00-\x00][\x15-\x15][\x00-\x00][\x00-\x00][\x00-\x00][\xed-\xed][\x00-\x00])/
+        $str1 = "aswArPot.pdb"
+        $str2 = "AVG Internet Security System " wide
+        $str3 = "AVG Anti Rootkit" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_BSDef.yar ----
 rule Windows_VulnDriver_BSDef_b8d8c22f {
     meta:
@@ -30676,6 +31099,28 @@ rule Windows_VulnDriver_BattlEye_8378b1d6 {
         $seq1 = { 44 89 0C 24 41 81 F9 90 65 00 00 7D 1B 33 C9 0F 01 D0 48 C1 E2 20 48 0B D0 48 8B C2 48 C1 EA 20 0F 01 D1 41 FF C1 EB D8 49 8B 0A 49 2B C8 48 B8 0B D7 A3 70 3D 0A D7 A3 48 F7 E9 48 03 D1 48 C1 FA 06 48 8B C2 48 C1 E8 3F 48 03 C2 EB 02 }
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $serial and $seq1
+}
+
+rule Windows_VulnDriver_BattlEye_10fdbac7 {
+    meta:
+        author = "Elastic Security"
+        id = "10fdbac7-f981-463b-80b7-49503a10e9c8"
+        fingerprint = "4424480ec0507784d6fc1e437f9cd071e3432b9ef3c3ff6a3fd12991e23eb74f"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: BattlEye Innovations e.K."
+        threat_name = "Windows.VulnDriver.BattlEye"
+        reference_sample = "2b120de80a5462f8395cfb7153c86dfd44f29f0776ea156ec4a34fa64e5c4797"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 42 61 74 74 6C 45 79 65 20 49 6E 6E 6F 76 61 74 69 6F 6E 73 20 65 2E 4B 2E }
+        $seq1 = { 40 48 1D 17 DE 48 1B BC EB 48 57 3D 35 49 62 46 B2 49 03 0D CC 49 38 C6 97 4B 58 6E B2 4B 61 2A E9 4B 84 84 F1 4B 8A 86 27 4C 2A 05 37 4C B0 4D D9 4C FB 46 31 4F E2 F9 BC 4F D7 C5 59 4F 0D 9F 79 4E 5E 14 37 4D 1C 96 18 4D 44 0E 26 50 A7 89 D3 4E 4B EB 8C 51 D9 18 8C 50 07 98 49 51 97 CA 95 52 A1 73 C5 52 90 48 55 52 43 75 18 52 44 7C F2 51 05 75 66 52 90 48 55 52 61 67 8E 50 F2 18 E0 51 B9 1B 70 50 18 1B 02 53 38 86 18 54 C6 C4 E8 53 82 C5 EE 54 A9 18 49 54 53 59 27 56 1E 08 77 54 A9 18 49 54 5A 6F 46 54 59 1E 40 54 F8 D6 14 56 55 6E }
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $seq1
 }
 
 // ---- Windows_VulnDriver_Beckhoff.yar ----
@@ -31034,6 +31479,58 @@ rule Windows_VulnDriver_Biostar_dad1bbdb {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Biostar_b05d7618 {
+    meta:
+        author = "Elastic Security"
+        id = "b05d7618-3222-4d12-854d-2180e1d4dab5"
+        fingerprint = "91201d72b0cd54a1df7a14dc347d37f3c3b94083c1e689d5b6574b6a74e8aeea"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 10.0.1806.2200"
+        threat_name = "Windows.VulnDriver.Biostar"
+        reference_sample = "bae39da5cf6f4d8e7d34b903a1a78f5621738ef670165e7c47809f12594b0473"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 42 00 53 00 4D 00 45 00 4D 00 36 00 34 00 5F 00 57 00 31 00 30 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x09][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x0a-\x0a][\x00-\x00][\x00-\xff][\x00-\xff]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x06]|[\x00-\x0d][\x07-\x07])|[\x00-\x00][\x00-\x00][\x0a-\x0a][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x07]|[\x00-\x97][\x08-\x08])[\x0e-\x0e][\x07-\x07]|[\x00-\x00][\x00-\x00][\x0a-\x0a][\x00-\x00][\x98-\x98][\x08-\x08][\x0e-\x0e][\x07-\x07])/
+        $str1 = "BSMEM64_W10.pdb"
+        $str2 = "BIOSTAR I/O driver" wide
+        $str3 = "I/O Interface driver file" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Biostar_0b7ff171 {
+    meta:
+        author = "Elastic Security"
+        id = "0b7ff171-a549-4b39-a7b4-beb4f10a4644"
+        fingerprint = "2f657774a54780a994e4e8b01630241ce65937f7d02194fed9fe11187115bfd9"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 10.0.0.0"
+        threat_name = "Windows.VulnDriver.Biostar"
+        reference_sample = "db86e3e131a899e1688522d2003d22c3131f8b7cdb432b084be37078b9a3429d"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 42 00 53 00 5F 00 4C 00 45 00 44 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x09][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x0a-\x0a][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "BS_LED64.pdb"
+        $str2 = "BIOSTAR I/O driver" wide
+        $str3 = "I/O Interface driver file" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_CCProtect.yar ----
 rule Windows_VulnDriver_CCProtect_0d3ee86f {
     meta:
@@ -31233,6 +31730,31 @@ rule Windows_VulnDriver_Comodo_3446897d {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
+rule Windows_VulnDriver_Comodo_79789e2e {
+    meta:
+        author = "Elastic Security"
+        id = "79789e2e-9420-4a53-b56f-4cf5ddfff251"
+        fingerprint = "10b4d575795195c5014839aa745997d081959431dcd04da9a4456a9a52aa98b6"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Comodo Security Solutions, Inc., Version: <= 12.2.2.8012"
+        threat_name = "Windows.VulnDriver.Comodo"
+        reference_sample = "bf0c3dde6b66a1ee7a43f7d9efef2a22334ad727bee2d4a72d7a8e82d3a781e5"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 43 6F 6D 6F 64 6F 20 53 65 63 75 72 69 74 79 20 53 6F 6C 75 74 69 6F 6E 73 2C 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 63 00 63 00 65 00 6B 00 72 00 6E 00 6C 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x01][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x02-\x02][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00]|[\x02-\x02][\x00-\x00][\x0c-\x0c][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x1e]|[\x00-\x4b][\x1f-\x1f])[\x02-\x02][\x00-\x00]|[\x02-\x02][\x00-\x00][\x0c-\x0c][\x00-\x00][\x4c-\x4c][\x1f-\x1f][\x02-\x02][\x00-\x00])/
+        $str1 = "ccekrnl.pdb"
+        $str2 = "COMODO Cleaning Essentials Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
 // ---- Windows_VulnDriver_Compal.yar ----
 rule Windows_VulnDriver_Compal_4d3269d0 {
     meta:
@@ -31282,6 +31804,29 @@ rule Windows_VulnDriver_Compal_5eea874d {
         $str3 = "IoManager Application" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Compal_5d3d01ec {
+    meta:
+        author = "Elastic Security"
+        id = "5d3d01ec-b563-4b2f-968d-203be4e2f80f"
+        fingerprint = "e95f779eeb986b4e4d745e9e1ff1e108212c3ba7b5eed738a06584081f916727"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Compal electronic ,inc, Version: <= 2.0.0.2"
+        threat_name = "Windows.VulnDriver.Compal"
+        reference_sample = "dbd83dc3643ebba6a59262b149bcb08086e655bd1ca741028586482c95b6d330"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 43 6F 6D 70 61 6C 20 65 6C 65 63 74 72 6F 6E 69 63 20 2C 69 6E 63 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x01][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "IO Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $version and $str1
 }
 
 // ---- Windows_VulnDriver_ComputerZ.yar ----
@@ -31502,6 +32047,31 @@ rule Windows_VulnDriver_ComputerZ_571e2e0a {
         $subject_name = { 06 03 55 04 03 [2] 43 68 65 6E 67 64 75 20 51 69 79 69 6E 67 20 54 65 63 68 6E 6F 6C 6F 67 79 20 43 6F 2E 2C 4C 74 64 2E }
         $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 43 00 6F 00 6D 00 70 00 75 00 74 00 65 00 72 00 5A 00 2E 00 53 00 79 00 73 00 00 00 }
         $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x05][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x06-\x06][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x0a][\x00-\x00]|[\x06-\x06][\x00-\x00][\x01-\x01][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x02]|[\x00-\xef][\x03-\x03])[\x0b-\x0b][\x00-\x00]|[\x06-\x06][\x00-\x00][\x01-\x01][\x00-\x00][\xf0-\xf0][\x03-\x03][\x0b-\x0b][\x00-\x00])/
+        $str1 = "ComputerZ.pdb"
+        $str2 = "Ludashi System Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_ComputerZ_f812a4b5 {
+    meta:
+        author = "Elastic Security"
+        id = "f812a4b5-75ff-483e-beb9-f69a359707b1"
+        fingerprint = "2fa5b6fe53ec6b944d6aa0a0db218c18a80fdd1e62c81a70808c95df13300291"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Qihoo 360 Software (Beijing) Company Limited, Version: <= 1.6.14.1023"
+        threat_name = "Windows.VulnDriver.ComputerZ"
+        reference_sample = "00d9781d0823ab49505ef9c877aa6fa674e19ecc8b02c39ee2728f298bc92b03"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 51 69 68 6F 6F 20 33 36 30 20 53 6F 66 74 77 61 72 65 20 28 42 65 69 6A 69 6E 67 29 20 43 6F 6D 70 61 6E 79 20 4C 69 6D 69 74 65 64 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 43 00 6F 00 6D 00 70 00 75 00 74 00 65 00 72 00 5A 00 2E 00 53 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x05][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x06-\x06][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x0d][\x00-\x00]|[\x06-\x06][\x00-\x00][\x01-\x01][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x02]|[\x00-\xfe][\x03-\x03])[\x0e-\x0e][\x00-\x00]|[\x06-\x06][\x00-\x00][\x01-\x01][\x00-\x00][\xff-\xff][\x03-\x03][\x0e-\x0e][\x00-\x00])/
         $str1 = "ComputerZ.pdb"
         $str2 = "Ludashi System Driver" wide
     condition:
@@ -33033,6 +33603,31 @@ rule Windows_VulnDriver_DTResearch_b4de57d8 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_DTResearch_0878f63d {
+    meta:
+        author = "Elastic Security"
+        id = "0878f63d-ef5a-468f-980b-19233abe5679"
+        fingerprint = "72712e5b37ca640780b45d581260e1cbf22d2ebebfcea2514ce84c8db3b21ca1"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: iomem.sys, Version: <= 2.3.0.0"
+        threat_name = "Windows.VulnDriver.DTResearch"
+        reference_sample = "ec869414c1927516a2568cbbe3f46712c85e8c3c21edcd07227dcc33a710073d"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 69 00 6F 00 6D 00 65 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x03-\x03][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "iomem64.pdb"
+        $str2 = "iomem.sys" wide
+        $str3 = "DTR Kernel mode driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_Dangeroussig.yar ----
 rule Windows_VulnDriver_Dangeroussig_af5a7b25 {
     meta:
@@ -33654,6 +34249,28 @@ rule Windows_VulnDriver_EchoDrv_d17ff31c {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $str1
 }
 
+rule Windows_VulnDriver_EchoDrv_b8114f4d {
+    meta:
+        author = "Elastic Security"
+        id = "b8114f4d-81c5-49dd-843e-9ba1b5b22642"
+        fingerprint = "02fe13f96c358f7c4e0286833c4e9597dda79be76a3f3ffb4c00a171800e69de"
+        creation_date = "2026-07-26"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher"
+        threat_name = "Windows.VulnDriver.EchoDrv"
+        reference_sample = "a41e9bb037cf1dc2237659b1158f0ed4e49b752b2f9dae4cc310933a9d1f1e47"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $str1 = "W:\\Projects\\Programs\\Echo\\x64\\Release\\echo-driver.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
+}
+
 // ---- Windows_VulnDriver_ElRawDisk.yar ----
 rule Windows_VulnDriver_ElRawDisk_f9fd1a80 {
     meta:
@@ -33848,6 +34465,32 @@ rule Windows_VulnDriver_Elby_eaf62795 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Elby_07344d32 {
+    meta:
+        author = "Elastic Security"
+        id = "07344d32-ef5b-40ec-9091-7bcd5b1ec445"
+        fingerprint = "4450cfd57a09b4d8deadc8bb2452fe9b759cd0e0ed932023295e2a452bdf4cdf"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Elaborate Bytes AG, Version: <= 6.0.3.4"
+        threat_name = "Windows.VulnDriver.Elby"
+        reference_sample = "10adbe31da1a6074fd79ff6240cb3da3d9acc36ea25f113b4cbb434b61a519e6"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 45 6C 61 62 6F 72 61 74 65 20 42 79 74 65 73 20 41 47 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 45 00 6C 00 62 00 79 00 43 00 44 00 49 00 4F 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00]|[\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\x03][\x00-\x00][\x03-\x03][\x00-\x00]|[\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00][\x04-\x04][\x00-\x00][\x03-\x03][\x00-\x00])/
+        $str1 = "ElbyCDIO.pdb"
+        $str2 = "CDRTools" wide
+        $str3 = "ElbyCD Windows x64 I/O driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_Elitegroup.yar ----
 rule Windows_VulnDriver_Elitegroup_2842c0d4 {
     meta:
@@ -33946,6 +34589,31 @@ rule Windows_VulnDriver_EnCase_4387da30 {
         $product_name = { 50 00 72 00 6F 00 64 00 75 00 63 00 74 00 4E 00 61 00 6D 00 65 [1-8] 45 00 6E 00 43 00 61 00 73 00 65 00 20 00 44 00 72 00 69 00 76 00 65 00 72 00 }
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $file_version_number and $product_name
+}
+
+rule Windows_VulnDriver_EnCase_732f6f0b {
+    meta:
+        author = "Elastic Security"
+        id = "732f6f0b-6a3e-4f65-a575-d057eeac62c9"
+        fingerprint = "94ed90184847800ffb7afc51f75c7536fea43f2b509de8798b6be6ba9b58e3e4"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: EnPortv.sys, Version: <= 1.60.0.0"
+        threat_name = "Windows.VulnDriver.EnCase"
+        reference_sample = "ac601641fc68a4d5df86c2ff8437c8a52b2b160a4dfda8f05c76c516b740c199"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 45 00 6E 00 50 00 6F 00 72 00 74 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x3b][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x3c-\x3c][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "EnData.pdb"
+        $str2 = "EnCase Driver" wide
+        $str3 = "EnCase Driver for WinNET 64 bit Svn Rev:98733 with EnCase 7.9.6.3" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
 // ---- Windows_VulnDriver_EnPortv.yar ----
@@ -34525,6 +35193,33 @@ rule Windows_VulnDriver_Fileseclab_6a3e77b1 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
+// ---- Windows_VulnDriver_Fortinet.yar ----
+rule Windows_VulnDriver_Fortinet_5f8fe070 {
+    meta:
+        author = "Elastic Security"
+        id = "5f8fe070-4ecd-4f03-a55a-a24a6940391e"
+        fingerprint = "8d040d3ad3932c549c1a19d29c97b88b71d4b4fa27dccec1937156a3d6225fcf"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Fortinet, Inc., Version: <= 2025.4.30.0"
+        threat_name = "Windows.VulnDriver.Fortinet"
+        reference_sample = "6f131b58dfe47cb7fc721f1023e55242a6f2043fa337467338844fdf338f010f"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 46 6F 72 74 69 6E 65 74 2C 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 46 00 6F 00 72 00 74 00 69 00 6D 00 6F 00 6E 00 33 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x06]|[\x00-\xe8][\x07-\x07])[\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x03][\x00-\x00][\xe9-\xe9][\x07-\x07][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x04-\x04][\x00-\x00][\xe9-\xe9][\x07-\x07][\x00-\xff][\x00-\xff][\x00-\x1d][\x00-\x00]|[\x04-\x04][\x00-\x00][\xe9-\xe9][\x07-\x07][\x00-\x00][\x00-\x00][\x1e-\x1e][\x00-\x00])/
+        $str1 = "Fortimon3.pdb"
+        $str2 = "Fortinet FortiClient" wide
+        $str3 = "FortiClient File System Filter Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_FoxKeDriver64.yar ----
 rule Windows_VulnDriver_FoxKeDriver64_e219fa9b {
     meta:
@@ -34601,6 +35296,131 @@ rule Windows_VulnDriver_Fujitsu_12b515fc {
         $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
         $str1 = "fjfwupgd-x64.pdb"
         $str2 = "Fujitsu Firmware Update Tool Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Fujitsu_86b3fa91 {
+    meta:
+        author = "Elastic Security"
+        id = "86b3fa91-90f0-4b63-9293-a6137d490122"
+        fingerprint = "feaaf7d6487c058cc970eb34614d845a78a3d2404b1d395bb24a6fe5a2f7525b"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: FUJITSU CLIENT COMPUTING LIMITED, Version: <= 2.3.40.0"
+        threat_name = "Windows.VulnDriver.Fujitsu"
+        reference_sample = "1955a346d1e414f354c69fe86a846450403d456739f8adeef17281056f8b71da"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 46 55 4A 49 54 53 55 20 43 4C 49 45 4E 54 20 43 4F 4D 50 55 54 49 4E 47 20 4C 49 4D 49 54 45 44 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 66 00 62 00 69 00 6F 00 73 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x03-\x03][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x27][\x00-\x00]|[\x03-\x03][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x28-\x28][\x00-\x00])/
+        $str1 = "fbiosdrv.pdb"
+        $str2 = "Fujitsu BIOS Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Fujitsu_9a731eeb {
+    meta:
+        author = "Elastic Security"
+        id = "9a731eeb-3603-498a-857b-93d223d866b2"
+        fingerprint = "69ce6916dca0cf3efff58045d5038584ab031b71ee4d168ce42c5a3e304bef93"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: FUJITSU LIMITED, Version: <= 1.2.1.0"
+        threat_name = "Windows.VulnDriver.Fujitsu"
+        reference_sample = "23a99ab2bd0ad069a088a2b256bf45ff96082e33ed2580ae06eeca06c053bec8"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 46 55 4A 49 54 53 55 20 4C 49 4D 49 54 45 44 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 66 00 62 00 69 00 6F 00 73 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x02-\x02][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x02-\x02][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00])/
+        $str1 = "fbiosdrv.pdb"
+        $str2 = "Fujitsu BIOS Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Fujitsu_60ea40d3 {
+    meta:
+        author = "Elastic Security"
+        id = "60ea40d3-509f-451c-b9f2-7150197e6218"
+        fingerprint = "5bb7da90dc4b8e4b972bd8ef106465a9a219a443643f308a169f4cdcc5b1d621"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: FUJITSU LIMITED, Version: <= 1.2.2.0"
+        threat_name = "Windows.VulnDriver.Fujitsu"
+        reference_sample = "23b2615f9417d6545ad595492a4423f1330bbc7cde32a95a219b63b4c28ea8de"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 46 55 4A 49 54 53 55 20 4C 49 4D 49 54 45 44 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 66 00 62 00 69 00 6F 00 73 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x02-\x02][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00]|[\x02-\x02][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00])/
+        $str1 = "fbiosdrv.pdb"
+        $str2 = "Fujitsu BIOS Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Fujitsu_617a77e3 {
+    meta:
+        author = "Elastic Security"
+        id = "617a77e3-8557-465e-8629-49adf0a78c36"
+        fingerprint = "7faa16f837807b1353c2471fc9e8f3608c29eed7fc3f873dd096c05d3fecfc72"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: FUJITSU CLIENT COMPUTING LIMITED, Version: <= 2.2.32.0"
+        threat_name = "Windows.VulnDriver.Fujitsu"
+        reference_sample = "5c4772d82a13d4169df33c35d411d8c62ea4ee4ee52e7d5508d81844421ad06b"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 46 55 4A 49 54 53 55 20 43 4C 49 45 4E 54 20 43 4F 4D 50 55 54 49 4E 47 20 4C 49 4D 49 54 45 44 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 66 00 62 00 69 00 6F 00 73 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x01][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x02-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x1f][\x00-\x00]|[\x02-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x20-\x20][\x00-\x00])/
+        $str1 = "fbiosdrv.pdb"
+        $str2 = "Fujitsu BIOS Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Fujitsu_88e3a257 {
+    meta:
+        author = "Elastic Security"
+        id = "88e3a257-c3f6-40af-b699-8b9b4ab428f6"
+        fingerprint = "7143e762a7c60f18662a52bdc091314d5cb54fa2117ed7ec0be82e75ae8c9403"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: FUJITSU CLIENT COMPUTING LIMITED, Version: <= 2.4.0.0"
+        threat_name = "Windows.VulnDriver.Fujitsu"
+        reference_sample = "6e06493619cf1358bd2c5aafd375e78bba233b835e9d9ef21eafee30c23a62d9"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 46 55 4A 49 54 53 55 20 43 4C 49 45 4E 54 20 43 4F 4D 50 55 54 49 4E 47 20 4C 49 4D 49 54 45 44 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 66 00 62 00 69 00 6F 00 73 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x03][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x04-\x04][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "fbiosdrv.pdb"
+        $str2 = "Fujitsu BIOS Driver" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
@@ -35254,6 +36074,55 @@ rule Windows_VulnDriver_GameDriverX64_f1400efc {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
+rule Windows_VulnDriver_GameDriverX64_3a6c93d9 {
+    meta:
+        author = "Elastic Security"
+        id = "3a6c93d9-64d1-4e57-a74c-c93fea3f808b"
+        fingerprint = "9f76faac25986e39613bc594347d8de41d8f64c8f671661500f7535f386966ef"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: GameDriverX64.sys, Version: <= 7.23.4.7"
+        threat_name = "Windows.VulnDriver.GameDriverX64"
+        reference_sample = "3c87403b38122201c98a4a5d5805d928823712801d80b7c40cedda72792889d8"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 47 00 61 00 6D 00 65 00 44 00 72 00 69 00 76 00 65 00 72 00 58 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x16][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\x06][\x00-\x00][\x04-\x04][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x07-\x07][\x00-\x00][\x04-\x04][\x00-\x00])/
+        $str1 = "PwrdDriver.pdb"
+        $str2 = "GameDriverX64" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_GameDriverX64_7bff1275 {
+    meta:
+        author = "Elastic Security"
+        id = "7bff1275-0655-4e28-84cd-55b855ff49f7"
+        fingerprint = "25682f376bd6453027c08514184a41ebc4799e6c66d933ab24c0e533629bcfb5"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: GAMOTA CORPORATION, Version: <= 7.23.4.7"
+        threat_name = "Windows.VulnDriver.GameDriverX64"
+        reference_sample = "3f66353669c799b6ebfc8c7ebade0cd9ef8c47c83c24a630670054a8fd385a39"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 47 41 4D 4F 54 41 20 43 4F 52 50 4F 52 41 54 49 4F 4E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 47 00 61 00 6D 00 65 00 44 00 72 00 69 00 76 00 65 00 72 00 58 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x16][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\x06][\x00-\x00][\x04-\x04][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x07-\x07][\x00-\x00][\x04-\x04][\x00-\x00])/
+        $str1 = "PwrdDriver.pdb"
+        $str2 = "GameDriverX64" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
 // ---- Windows_VulnDriver_Ge.yar ----
 rule Windows_VulnDriver_Ge_7f5a182e {
     meta:
@@ -35672,6 +36541,31 @@ rule Windows_VulnDriver_HP_a95d51ec {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_HP_cc3d92a8 {
+    meta:
+        author = "Elastic Security"
+        id = "cc3d92a8-107c-4334-a13a-0b34bb5798d1"
+        fingerprint = "3763f8ae59a6eb8c1d4079cab9bf78f50f74c4d02432fd0768dc8e585b49f702"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Hewlett Packard Enterprise Company, Version: <= 4.6.0.0"
+        threat_name = "Windows.VulnDriver.HP"
+        reference_sample = "7aff3ecf106289c4d721e7613f83f817f52114c3e89891dc5b2a728b2fc26818"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 48 65 77 6C 65 74 74 20 50 61 63 6B 61 72 64 20 45 6E 74 65 72 70 72 69 73 65 20 43 6F 6D 70 61 6E 79 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 63 00 70 00 71 00 73 00 79 00 73 00 69 00 6F 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x05][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x06-\x06][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "cpqsysio64.pdb"
+        $str2 = "Physical memory driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
 // ---- Windows_VulnDriver_HTC.yar ----
 rule Windows_VulnDriver_HTC_51077d74 {
     meta:
@@ -35982,6 +36876,57 @@ rule Windows_VulnDriver_Hax_804523ba {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
 }
 
+rule Windows_VulnDriver_Hax_ba3b4b49 {
+    meta:
+        author = "Elastic Security"
+        id = "ba3b4b49-a2ff-49f9-ace6-14da9d931ed1"
+        fingerprint = "e930bcbf997354c67e3a85c5599ad014f180260ecb819c80dd6cda888393da2a"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 6.1.0.0"
+        threat_name = "Windows.VulnDriver.Hax"
+        reference_sample = "a17b6c35f161f9333eecfd24577d4bf544e228c239d4ce87b093c7e4a77326bd"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 68 00 61 00 78 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "IntelHaxm.pdb"
+        $str2 = "IOCTL_SET_RAM"
+        $str3 = "HAXM_Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+// ---- Windows_VulnDriver_Honor.yar ----
+rule Windows_VulnDriver_Honor_a30a845a {
+    meta:
+        author = "Elastic Security"
+        id = "a30a845a-7ca3-48b8-8429-33453ac8d728"
+        fingerprint = "b4fac93fcbe11fe9c098e1e68d41ee23d359aff30612ddbffd8fce4eb4ed1654"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Honor Device Co., Ltd., Version: <= 1.0.0.1"
+        threat_name = "Windows.VulnDriver.Honor"
+        reference_sample = "ebcb856723bd023c7ecb40fc71b3ff2ed3795fa08313f397569866167655dadf"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 48 6F 6E 6F 72 20 44 65 76 69 63 65 20 43 6F 2E 2C 20 4C 74 64 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 48 00 4E 00 4F 00 73 00 32 00 45 00 63 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "HNOs2Ec10x64.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
+}
+
 // ---- Windows_VulnDriver_HpPortIo.yar ----
 rule Windows_VulnDriver_HpPortIo_b31e3473 {
     meta:
@@ -36226,6 +37171,58 @@ rule Windows_VulnDriver_Huawei_de9f3338 {
         $str4 = "Huawei MateBook" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
+rule Windows_VulnDriver_Huawei_4d8f2e19 {
+    meta:
+        author = "Elastic Security"
+        id = "4d8f2e19-d4fc-4547-8e1d-c76dee241a71"
+        fingerprint = "143259b7e3893f839dbdea237c975b26b8a38d61fb6c52354c8a015cadbc8860"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: HWAuidoOs2Ec.sys, Version: <= 1.0.0.1"
+        threat_name = "Windows.VulnDriver.Huawei"
+        reference_sample = "c95c75c8372cfc77335422ade76b2b7a3c2f55db418c57411541a2ae340618bb"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 48 00 57 00 41 00 75 00 69 00 64 00 6F 00 4F 00 73 00 32 00 45 00 63 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "HWAudioOs2Ec.pdb"
+        $str2 = "Huawei Audio Driver" wide
+        $str3 = "HWAuidoOs2Ec" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+// ---- Windows_VulnDriver_Huorong.yar ----
+rule Windows_VulnDriver_Huorong_0f7a3677 {
+    meta:
+        author = "Elastic Security"
+        id = "0f7a3677-4dcb-4e32-8f99-1a213b065c4a"
+        fingerprint = "9bec2b1dcdd329e1eeb461c52566818292c8579dff3b15b1b4f5374a67e52f41"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 6.0.0.3"
+        threat_name = "Windows.VulnDriver.Huorong"
+        reference_sample = "5aeae04dd27ff148cb8c0f646e34b0404a963b8ec6fc930e75ae5b09d5ec3291"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 73 00 79 00 73 00 64 00 69 00 61 00 67 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\x02][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "sysdiag-x64.pdb"
+        $str2 = "Huorong Internet Security" wide
+        $str3 = "System Diagnosis Toolkit" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
 // ---- Windows_VulnDriver_HwRwDrv.yar ----
@@ -37939,6 +38936,31 @@ rule Windows_VulnDriver_IoBitUnlocker_defb90fd {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and (($original_file_name and $product_version) or ($subject and $pdb_filename))
 }
 
+// ---- Windows_VulnDriver_IoDrv.yar ----
+rule Windows_VulnDriver_IoDrv_6c5d9868 {
+    meta:
+        author = "Elastic Security"
+        id = "6c5d9868-31af-49da-bd32-5f433d0e56c6"
+        fingerprint = "f409e3897e1d2b1f5f481c9ec29140975afbac806c2b931143f1d745a5c3e5cb"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: TOPSTAR OVERSEAS ELECTRONICS Co.,Ltd"
+        threat_name = "Windows.VulnDriver.IoDrv"
+        reference_sample = "266d2027a8fc999773c88defd4591d02b8819cf6b07699182319338270b399d2"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 54 4F 50 53 54 41 52 20 4F 56 45 52 53 45 41 53 20 45 4C 45 43 54 52 4F 4E 49 43 53 20 43 6F 2E 2C 4C 74 64 }
+        $str1 = "IoDrv.pdb"
+        $str2 = "IOCTL_IODRV_UNMAPPHYSADDR"
+        $str3 = "IOCTL_IODRV_MAPPHYSTOLIN"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_Ipctype.yar ----
 rule Windows_VulnDriver_Ipctype_02c74529 {
     meta:
@@ -38198,6 +39220,166 @@ rule Windows_VulnDriver_JiangmenEyun_7c140a29 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+// ---- Windows_VulnDriver_Jungo.yar ----
+rule Windows_VulnDriver_Jungo_85d513ad {
+    meta:
+        author = "Elastic Security"
+        id = "85d513ad-240a-43db-9057-4c0cdd9f77b0"
+        fingerprint = "6bd2154c94180f113943edcf7c97193179df4a0186abb2e6b9be8099079d739a"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Jungo Connectivity, Version: <= 12.6.0.0"
+        threat_name = "Windows.VulnDriver.Jungo"
+        reference_sample = "072f16148483afeeb0c37c745421df83f26d8359da95dc1219a700742cf010f7"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 53 6D 69 74 68 73 20 4D 65 64 69 63 61 6C }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 77 00 69 00 6E 00 64 00 72 00 76 00 72 00 31 00 32 00 36 00 30 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x05][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x06-\x06][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "windrvr1260.pdb"
+        $str2 = "IOCTL_WD_DEBUG_DUMP"
+        $str3 = "WinDriver Device Driver (x64)" wide
+        $str4 = "WinDriver Device Driver 12.6.0" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
+rule Windows_VulnDriver_Jungo_f044db58 {
+    meta:
+        author = "Elastic Security"
+        id = "f044db58-cd89-4485-8b15-7b0b7b18727f"
+        fingerprint = "0b936134dcf0da1f5cb86dc8c84704064fbf96545c759e601e36f94f91911e64"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Jungo Connectivity Ltd., Version: <= 12.6.0.0"
+        threat_name = "Windows.VulnDriver.Jungo"
+        reference_sample = "7203e3a3621f52785840e79da262d03b2ad179a406f448ad83bbbbd32ba64dd0"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4A 75 6E 67 6F 20 43 6F 6E 6E 65 63 74 69 76 69 74 79 20 4C 74 64 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 77 00 69 00 6E 00 64 00 72 00 76 00 72 00 31 00 32 00 36 00 30 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x05][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x06-\x06][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "windrvr1260.pdb"
+        $str2 = "IOCTL_WD_DEBUG_DUMP"
+        $str3 = "WinDriver Device Driver (x64)" wide
+        $str4 = "WinDriver Device Driver 12.6.0" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
+rule Windows_VulnDriver_Jungo_5f0e1006 {
+    meta:
+        author = "Elastic Security"
+        id = "5f0e1006-e6a6-417d-b485-a75ba72e24fa"
+        fingerprint = "d8650d789cdae096638aa26fea6a68263fcb7da56981cba8cbc1226c03edaf33"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Jungo Connectivity Ltd., Version: <= 12.8.1.0"
+        threat_name = "Windows.VulnDriver.Jungo"
+        reference_sample = "fb007d649728eace633ce12eb4287cc3ecf47fbfe1f9a875a7e8e992fa36b972"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4A 75 6E 67 6F 20 43 6F 6E 6E 65 63 74 69 76 69 74 79 20 4C 74 64 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 77 00 69 00 6E 00 64 00 72 00 76 00 72 00 31 00 32 00 38 00 31 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x07][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x08-\x08][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x08-\x08][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00])/
+        $str1 = "windrvr1281.pdb"
+        $str2 = "WinDriver Device Driver (x64)" wide
+        $str3 = "WinDriver Device Driver 12.8.1" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Jungo_51b63634 {
+    meta:
+        author = "Elastic Security"
+        id = "51b63634-78df-4524-8799-ecd0ee4d43d0"
+        fingerprint = "2c25c340d2c6d2c29858b1162bc62d9eb305db8322f3d37015be749fa7b6aecc"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Jungo Connectivity Ltd., Version: <= 14.1.1.0"
+        threat_name = "Windows.VulnDriver.Jungo"
+        reference_sample = "2421533941c9dab234239feb9f2a72ed13b21f3f9da9829dffe232282b1bc4b6"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4A 75 6E 67 6F 20 43 6F 6E 6E 65 63 74 69 76 69 74 79 20 4C 74 64 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 77 00 69 00 6E 00 64 00 72 00 76 00 72 00 31 00 34 00 31 00 31 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0d][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x0e-\x0e][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x0e-\x0e][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0e-\x0e][\x00-\x00][\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00])/
+        $str1 = "windrvr1411.pdb"
+        $str2 = "WinDriver Device Driver (x64)" wide
+        $str3 = "WinDriver Device Driver 14.1.1" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Jungo_48f6b75a {
+    meta:
+        author = "Elastic Security"
+        id = "48f6b75a-ef3e-4c94-a75b-75184c753043"
+        fingerprint = "c24be593240f431b343c0f6c774651e328e86dbacc09b45a3a58b73c965dc6e1"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Jungo Connectivity Ltd., Version: <= 12.8.0.0"
+        threat_name = "Windows.VulnDriver.Jungo"
+        reference_sample = "b8d8f642ef62d2781e2dc4d1f797c66599961b43e469d30b6ce1dce718cc5808"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4A 75 6E 67 6F 20 43 6F 6E 6E 65 63 74 69 76 69 74 79 20 4C 74 64 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 77 00 69 00 6E 00 64 00 72 00 76 00 72 00 31 00 32 00 38 00 30 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x07][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x08-\x08][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "windrvr1280.pdb"
+        $str2 = "WinDriver Device Driver (x64)" wide
+        $str3 = "WinDriver Device Driver 12.8.0" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Jungo_b68bc860 {
+    meta:
+        author = "Elastic Security"
+        id = "b68bc860-6972-4d88-8323-a3bef27879aa"
+        fingerprint = "9eeb3d96934856d5e4843566d51b15cf1ebdfef15e9d0f1a907e0075020618f4"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Jungo Connectivity Ltd., Version: <= 12.5.1.0"
+        threat_name = "Windows.VulnDriver.Jungo"
+        reference_sample = "d217dbb7738ae0a9b8c054d553c94d9d3de9e08d5e98b007c041f4efe766d241"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4A 75 6E 67 6F 20 43 6F 6E 6E 65 63 74 69 76 69 74 79 20 4C 74 64 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 77 00 69 00 6E 00 64 00 72 00 76 00 72 00 31 00 32 00 35 00 31 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x04][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x05-\x05][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x05-\x05][\x00-\x00][\x0c-\x0c][\x00-\x00][\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00])/
+        $str1 = "windrvr1251.pdb"
+        $str2 = "IOCTL_WD_DEBUG_DUMP"
+        $str3 = "WinDriver Device Driver (x64)" wide
+        $str4 = "WinDriver Device Driver 12.5.1" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
 // ---- Windows_VulnDriver_K7.yar ----
 rule Windows_VulnDriver_K7_de11af1a {
     meta:
@@ -38443,6 +39625,53 @@ rule Windows_VulnDriver_KExplore_c14d7a55 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
 }
 
+// ---- Windows_VulnDriver_KGameProtect.yar ----
+rule Windows_VulnDriver_KGameProtect_2dc007f4 {
+    meta:
+        author = "Elastic Security"
+        id = "2dc007f4-25de-44be-a01c-edbe8dec1e99"
+        fingerprint = "4bbf24b57dd9d45b781364dd2c0724522dc995d0a7c0f237b63f0f745672fb39"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 2.7.1.7"
+        threat_name = "Windows.VulnDriver.KGameProtect"
+        reference_sample = "6c1d596d18213e24f0c88d58ea7f3ca24114eded806b6198a8abc701251126ee"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x06][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x07-\x07][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x07-\x07][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x06][\x00-\x00][\x01-\x01][\x00-\x00]|[\x07-\x07][\x00-\x00][\x02-\x02][\x00-\x00][\x07-\x07][\x00-\x00][\x01-\x01][\x00-\x00])/
+        $str1 = "kgameprotect.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $version and $str1
+}
+
+// ---- Windows_VulnDriver_KSLDriver.yar ----
+rule Windows_VulnDriver_KSLDriver_2e61716d {
+    meta:
+        author = "Elastic Security"
+        id = "2e61716d-152d-4c6f-967e-aa0ea839a168"
+        fingerprint = "d0911a0217f5e1460f8fc1244c79feb6ff27e4ccb92abfe12ab331a05bf778cc"
+        creation_date = "2026-10-30"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.VulnDriver.KSLDriver"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_filename = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 [1-8] 4B 00 53 00 4C 00 44 00 72 00 69 00 76 00 65 00 72 00 2E 00 73 00 79 00 73 00 }
+        $product_name = { 50 00 72 00 6F 00 64 00 75 00 63 00 74 00 4E 00 61 00 6D 00 65 00 00 00 00 00 4D 00 69 00 63 00 72 00 6F 00 73 00 6F 00 66 00 74 00 20 00 4D 00 61 00 6C 00 77 00 61 00 72 00 65 00 20 00 50 00 72 00 6F 00 74 00 65 00 63 00 74 00 69 00 6F 00 6E 00 }
+        $file_ver = { 46 00 69 00 6C 00 65 00 56 00 65 00 72 00 73 00 69 00 6F 00 6E 00 00 00 00 00 31 00 2E 00 31 00 2E 00 30 00 30 00 31 00 33 00 2E 00 30 00 }
+        $file_desc = { 46 00 69 00 6C 00 65 00 44 00 65 00 73 00 63 00 72 00 69 00 70 00 74 00 69 00 6F 00 6E 00 00 00 00 00 4B 00 53 00 4C 00 44 00 72 00 69 00 76 00 65 00 72 00 }
+    condition:
+        all of them
+}
+
 // ---- Windows_VulnDriver_KSophonX64.yar ----
 rule Windows_VulnDriver_KSophonX64_348b460b {
     meta:
@@ -38622,6 +39851,31 @@ rule Windows_VulnDriver_Kingsoft_cd63a34b {
         $str3 = "Kingsoft Firewall TdiFilter Driver" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Kingsoft_f9889f5b {
+    meta:
+        author = "Elastic Security"
+        id = "f9889f5b-e047-44a8-93ff-00c02f43df12"
+        fingerprint = "db7e58805d887d7591b4b440e35cbef7da2a8f36b6e3e7ba3a43d32af460ffd6"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Kingsoft Security Co.,Ltd, Version: <= 4.1.9.4"
+        threat_name = "Windows.VulnDriver.Kingsoft"
+        reference_sample = "0a52c9f24968ca64118f632f3d83a85032b90acf19f8bcc9ab567ca7597dacfd"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4B 69 6E 67 73 6F 66 74 20 53 65 63 75 72 69 74 79 20 43 6F 2E 2C 4C 74 64 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 62 00 6D 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x08][\x00-\x00]|[\x01-\x01][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\x03][\x00-\x00][\x09-\x09][\x00-\x00]|[\x01-\x01][\x00-\x00][\x04-\x04][\x00-\x00][\x04-\x04][\x00-\x00][\x09-\x09][\x00-\x00])/
+        $str1 = "bmdrv64.pdb"
+        $str2 = "KSafe Battery Helper Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
 // ---- Windows_VulnDriver_KmWpsMs.yar ----
@@ -39301,6 +40555,49 @@ rule Windows_VulnDriver_Libwasys_3da7c366 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Libwasys_cd6c9b68 {
+    meta:
+        author = "Elastic Security"
+        id = "cd6c9b68-7d65-4281-a064-9f817e9ad8fb"
+        fingerprint = "87fd0cd2a8c8265e56305c7d765d790b73dc5c33713dff7d5d293bee7e8d4025"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.VulnDriver.Libwasys"
+        reference_sample = "0153d1dc1828ca5a685d0c39270246069bdfae3c16aea4a7575c2fbce3adddf7"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $dispatch = { 81 F8 00 E0 00 80 0F 84 [4] 41 81 F8 04 E0 00 80 0F 84 [4] 41 81 F8 08 E0 00 80 0F 84 [4] 41 81 F8 10 E0 00 80 74 ?? 41 81 F8 14 E0 00 80 74 ?? 41 81 F8 18 E0 00 80 74 ?? 41 81 F8 1C E0 00 80 74 ?? 41 81 F8 20 E0 00 80 0F 85 }
+        $pdb = "libwasys.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $dispatch and $pdb
+}
+
+rule Windows_VulnDriver_Libwasys_49c9a18f {
+    meta:
+        author = "Elastic Security"
+        id = "49c9a18f-43ff-4094-b664-89289a046cb9"
+        fingerprint = "ccc874b99accf4c9152d810e69dd801e9afa680303dafe3d7547513acd0050db"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.VulnDriver.Libwasys"
+        reference_sample = "24a4dd32b633781c8c1193c9b445388ca7277799941a36ba9977b84382125e5c"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $dispatch = { 44 8B 41 18 41 81 E8 00 E0 22 00 74 ?? 41 83 E8 04 74 ?? 41 83 E8 04 74 ?? 41 83 E8 04 74 ?? 41 83 E8 04 74 ?? 41 83 F8 04 75 ?? }
+        $sddl = "D:P(A;;GA;;;BU)(A;;GA;;;LS)(A;;GA;;;SY)" wide
+        $pdb = "LibWasys.pdb" nocase
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and 2 of them
+}
+
 // ---- Windows_VulnDriver_LittleOrbit.yar ----
 rule Windows_VulnDriver_LittleOrbit_cbb1f862 {
     meta:
@@ -39589,6 +40886,32 @@ rule Windows_VulnDriver_Mbamchameleon_c1c7b973 {
         $subject_name = { 06 03 55 04 03 [2] 4D 61 6C 77 61 72 65 62 79 74 65 73 20 43 6F 72 70 6F 72 61 74 69 6F 6E }
         $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 6D 00 62 00 61 00 6D 00 63 00 68 00 61 00 6D 00 65 00 6C 00 65 00 6F 00 6E 00 2E 00 73 00 79 00 73 00 00 00 }
         $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x9a][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x9b-\x9b][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "MbamChameleon.pdb"
+        $str2 = "Malwarebytes Chameleon" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Mbamchameleon_e3d68fb2 {
+    meta:
+        author = "Elastic Security"
+        id = "e3d68fb2-172b-4035-82b2-53a5056375df"
+        fingerprint = "431158f33d5bfcc1f6e7dcf2518cdfede17a3ddcc85445efa14b3bd00b442082"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 3.2.0.456"
+        threat_name = "Windows.VulnDriver.Mbamchameleon"
+        reference = "https://xusheng.dev/posts/byotc/main/"
+        reference_sample = "d86b9b20788b6bff70a1a4c4111b2ea33b9ec705cc6b8fe869362fc3899820a3"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 6D 00 62 00 61 00 6D 00 63 00 68 00 61 00 6D 00 65 00 6C 00 65 00 6F 00 6E 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x02-\x02][\x00-\x00][\x03-\x03][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xc7][\x01-\x01])[\x00-\x00][\x00-\x00]|[\x02-\x02][\x00-\x00][\x03-\x03][\x00-\x00][\xc8-\xc8][\x01-\x01][\x00-\x00][\x00-\x00])/
         $str1 = "MbamChameleon.pdb"
         $str2 = "Malwarebytes Chameleon" wide
     condition:
@@ -39888,6 +41211,32 @@ rule Windows_VulnDriver_Mimikatz_11556ea8 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
 }
 
+rule Windows_VulnDriver_Mimikatz_693d8dc8 {
+    meta:
+        author = "Elastic Security"
+        id = "693d8dc8-8c15-4e53-8c39-6878544998a4"
+        fingerprint = "ed17f4e6022ad026d72ce32cca6a477adc9cccf8b32dbd334d7d74547a8ec7b2"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Benjamin Delpy, Version: <= 2.1.1.0"
+        threat_name = "Windows.VulnDriver.Mimikatz"
+        reference_sample = "008fa89822b7a1f91e5843169083202ea580f7b06eb6d5cae091ba844d035f25"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 42 65 6E 6A 61 6D 69 6E 20 44 65 6C 70 79 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 6D 00 69 00 6D 00 69 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x01-\x01][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00])/
+        $str1 = "mimidrv.pdb"
+        $str2 = "mimidrv (mimikatz)" wide
+        $str3 = "mimidrv for Windows (mimikatz)" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_Mitac.yar ----
 rule Windows_VulnDriver_Mitac_b49581f4 {
     meta:
@@ -40015,6 +41364,55 @@ rule Windows_VulnDriver_MonProcess_00862dde {
         $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 4D 00 6F 00 6E 00 50 00 72 00 6F 00 63 00 65 00 73 00 73 00 2E 00 73 00 79 00 73 00 00 00 }
         $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
         $str1 = "MonProcessEX.pdb"
+        $str2 = "MonProcess" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_MonProcess_f05c4ea5 {
+    meta:
+        author = "Elastic Security"
+        id = "f05c4ea5-3358-4b92-88fe-b37405b28567"
+        fingerprint = "a9d7fb90af18627b87011f2fb4b06fd91bbc31b46f01d43596c21a9f5e90f2f5"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Honor Device Co., Ltd., Version: <= 1.0.0.1"
+        threat_name = "Windows.VulnDriver.MonProcess"
+        reference_sample = "8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 48 6F 6E 6F 72 20 44 65 76 69 63 65 20 43 6F 2E 2C 20 4C 74 64 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 4D 00 6F 00 6E 00 50 00 72 00 6F 00 63 00 65 00 73 00 73 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "MonProcess10x64.pdb"
+        $str2 = "MonProcess" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_MonProcess_fec45d73 {
+    meta:
+        author = "Elastic Security"
+        id = "fec45d73-4380-46f0-80e5-8b2519683dcb"
+        fingerprint = "70961f8ca111abff7c4d735537e9c455f9719294c492f4be0b5f7d081aa06fc3"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: MonProcess.sys, Version: <= 1.0.0.1"
+        threat_name = "Windows.VulnDriver.MonProcess"
+        reference_sample = "9243c4b0a3b426331d4df736caa404ebeab5a55ed3cebfeebaf31a3f188a2fb2"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 4D 00 6F 00 6E 00 50 00 72 00 6F 00 63 00 65 00 73 00 73 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "MonProcess10x64.pdb"
         $str2 = "MonProcess" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2
@@ -40871,6 +42269,61 @@ rule Windows_VulnDriver_Novell_6b3a456a {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
 }
 
+rule Windows_VulnDriver_Novell_8c30e89d {
+    meta:
+        author = "Elastic Security"
+        id = "8c30e89d-750b-473d-b34b-6882035ed72b"
+        fingerprint = "af66ef7b4f426270329e1584a0a7bbff8ed265c8c76174a6555712998881a56f"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Novell, Inc., Version: <= 3.1.6.0"
+        threat_name = "Windows.VulnDriver.Novell"
+        reference_sample = "003e61358878c7e49e18420ee0b4a37b51880be40929a76e529c7b3fb18e81b4"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4E 6F 76 65 6C 6C 2C 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 6E 00 73 00 63 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00])/
+        $str1 = "nscm.pdb"
+        $str2 = "XTCOM_Table"
+        $str3 = "Novell XTier" wide
+        $str4 = "Novell XTier Session Manager" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
+rule Windows_VulnDriver_Novell_0e6a2038 {
+    meta:
+        author = "Elastic Security"
+        id = "0e6a2038-c7d4-4e32-8332-a3bc430ba612"
+        fingerprint = "be2a6af9d8150f89f98be6f57162df5f86ed2a58ff4664b574dead1ee695a555"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Novell, Inc., Version: <= 3.1.11.0"
+        threat_name = "Windows.VulnDriver.Novell"
+        reference_sample = "00c02901472d74e8276743c847b8148be3799b0e3037c1dfdca21fa81ad4b922"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4E 6F 76 65 6C 6C 2C 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 6C 00 69 00 62 00 6E 00 69 00 63 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x0a][\x00-\x00]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00][\x0b-\x0b][\x00-\x00])/
+        $str1 = "nicm.pdb"
+        $str2 = "IOCTL_REQUEST_REPLY"
+        $str3 = "XTComDeregisterClassFactory"
+        $str4 = "NicmDeregisterClassFactory"
+        $str5 = "Novell XTier" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
+}
+
 // ---- Windows_VulnDriver_Noventi.yar ----
 rule Windows_VulnDriver_Noventi_1d9804d7 {
     meta:
@@ -41023,6 +42476,62 @@ rule Windows_VulnDriver_Otipcibus64_7d564eba {
         $str3 = "Hardware Access Driver" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+// ---- Windows_VulnDriver_PCIScope.yar ----
+rule Windows_VulnDriver_PCIScope_2f10dacb {
+    meta:
+        author = "Elastic Security"
+        id = "2f10dacb-29aa-4bf2-a8ff-2310ea31ca92"
+        fingerprint = "b2ee29b0664e8597b6975977cd3edf6fbeb81116dd03a178a2b163d55e3b8dbb"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: APSoft e. K., Version: <= 4.0.32.0"
+        threat_name = "Windows.VulnDriver.PCIScope"
+        reference_sample = "34cdbf48f5a51ca9553c14f007aaa1b67c24e1334d8cb29e80f07c80c5dc07e7"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 50 53 6F 66 74 20 65 2E 20 4B 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 50 00 53 00 4B 00 44 00 36 00 34 00 2E 00 53 00 59 00 53 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x1f][\x00-\x00]|[\x00-\x00][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\x00][\x00-\x00][\x20-\x20][\x00-\x00])/
+        $str1 = "PSKD64.pdb"
+        $str2 = "\\Device\\MOBRIDG"
+        $str3 = "\\Device\\PSKD64"
+        $str4 = "\\DosDevices\\PSKD64"
+        $str5 = "_except_handler3"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
+}
+
+rule Windows_VulnDriver_PCIScope_7c07f6db {
+    meta:
+        author = "Elastic Security"
+        id = "7c07f6db-2e91-4936-8c8e-e35ade2dab90"
+        fingerprint = "489c992070e6c2a4e302b94f0610490b10442e8a57e41272b96c108193613297"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: PSKD64.SYS, Version: <= 4.0.32.0"
+        threat_name = "Windows.VulnDriver.PCIScope"
+        reference_sample = "c8f0bbec0ef8bcab26675ed671dac50a4dff547d2c62963e1baeb1fe88b53a9f"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 50 00 53 00 4B 00 44 00 36 00 34 00 2E 00 53 00 59 00 53 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x1f][\x00-\x00]|[\x00-\x00][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\x00][\x00-\x00][\x20-\x20][\x00-\x00])/
+        $str1 = "PSKD64.pdb"
+        $str2 = "\\Device\\MOBRIDG"
+        $str3 = "\\Device\\PSKD64"
+        $str4 = "\\DosDevices\\PSKD64"
+        $str5 = "_except_handler3"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
 }
 
 // ---- Windows_VulnDriver_PCTCore.yar ----
@@ -42541,6 +44050,32 @@ rule Windows_VulnDriver_Pskmad64_bd9fa565 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Pskmad64_a55b3e87 {
+    meta:
+        author = "Elastic Security"
+        id = "a55b3e87-fa8a-4b4c-96d7-b45437053ac3"
+        fingerprint = "781e64539ef7dbd9da22a798b723ec66b4f511a3ed7a799088d98317f359ef9b"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 1.0.0.16"
+        threat_name = "Windows.VulnDriver.Pskmad64"
+        reference_sample = "db6ffb4100bd35d491ff1c61fb3073049c2c18038d004a6d1e279a95ab8ba2ec"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 50 00 53 00 4B 00 4D 00 41 00 44 00 5F 00 36 00 34 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x0f][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x10-\x10][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "pskmad.pdb"
+        $str2 = "Panda Technologies" wide
+        $str3 = "Panda Kernel Memory Access Driver (x64)" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_Psmounterex.yar ----
 rule Windows_VulnDriver_Psmounterex_e3f3ba72 {
     meta:
@@ -42623,6 +44158,57 @@ rule Windows_VulnDriver_PulseSecure_cab84a49 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
 }
 
+// ---- Windows_VulnDriver_Pwdrvio.yar ----
+rule Windows_VulnDriver_Pwdrvio_d377b60d {
+    meta:
+        author = "Elastic Security"
+        id = "d377b60d-9492-432e-94a9-7f8381698e10"
+        fingerprint = "5d888a140612597b933112d7b2118b83dca661ae92a7d226653989a4764eeb20"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: MiniTool Solution Ltd"
+        threat_name = "Windows.VulnDriver.Pwdrvio"
+        reference_sample = "0489b3dec6a33e50d8a48a8dad3f5b923a81f7300e4a71358d90d2879bac9aa2"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 6E 69 54 6F 6F 6C 20 53 6F 6C 75 74 69 6F 6E 20 4C 74 64 }
+        $str1 = "i:\\winnative.root\\diskaccess\\diskaccess\\driver\\objfre_wlh_AMD64\\amd64\\RawDiskAccessDriver.pdb"
+        $seq = { 48 83 EC 60 48 8B B2 B8 00 00 00 48 8B FA 48 85 F6 0F 84 07 01 00 00 48 8B 46 30 48 85 C0 0F 84 FA 00 00 00 48 8B 58 20 48 85 DB 0F 84 ED 00 00 00 48 8B 4A 08 F6 41 0A 05 74 06 4C 8B 41 18 EB 1F }
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1 and $seq
+}
+
+// ---- Windows_VulnDriver_PxScan.yar ----
+rule Windows_VulnDriver_PxScan_ef104a5e {
+    meta:
+        author = "Elastic Security"
+        id = "ef104a5e-d93f-41bf-906e-1679e4b20bdb"
+        fingerprint = "922516fe05dcf951a1ed6277c3ff5675c60a28bfc6f6f975f7f04866c816a1ae"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Prevx, Version: <= 3.0.5.220"
+        threat_name = "Windows.VulnDriver.PxScan"
+        reference_sample = "b854c4c2c860b8cf00808ba07b9ebbfff66d483b8a2aa15a94211e57b84ee1f2"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 50 72 65 76 78 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 70 00 78 00 73 00 63 00 61 00 6E 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x04][\x00-\x00]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xdb][\x00-\x00][\x05-\x05][\x00-\x00]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\xdc-\xdc][\x00-\x00][\x05-\x05][\x00-\x00])/
+        $str1 = "pxscan.pdb"
+        $str2 = "Prevx 3.0" wide
+        $str3 = "Prevx Scanner" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_Pxitrig64.yar ----
 rule Windows_VulnDriver_Pxitrig64_3b3fb746 {
     meta:
@@ -42702,6 +44288,33 @@ rule Windows_VulnDriver_Qmbsec_13e922a8 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
+// ---- Windows_VulnDriver_Quanta.yar ----
+rule Windows_VulnDriver_Quanta_3f37fb6d {
+    meta:
+        author = "Elastic Security"
+        id = "3f37fb6d-ef48-4a42-8986-a70f40eb3294"
+        fingerprint = "e8ca5602852e36ad4e41faacc29777e41190e4ebaa5ca835df550c45099f94f9"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: QUANTA COMPUTER INC., Version: <= 1.0.0.1"
+        threat_name = "Windows.VulnDriver.Quanta"
+        reference_sample = "29eff643548103a94873608d88be2ea0659556aa3288c591538d5f9a198de6f9"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 51 55 41 4E 54 41 20 43 4F 4D 50 55 54 45 52 20 49 4E 43 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 43 00 6F 00 6E 00 74 00 72 00 6F 00 6C 00 43 00 65 00 6E 00 74 00 65 00 72 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "ControlCenter.pdb"
+        $str2 = "Control Center Driver" wide
+        $str3 = "ControlCenter.sys" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_RWEverything.yar ----
 rule Windows_VulnDriver_RWEverything_aee156a5 {
     meta:
@@ -42749,6 +44362,33 @@ rule Windows_VulnDriver_RadHwMgr_9692edd5 {
         $str4 = "Radiant Hardware Manager for P15xx Platform" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
+rule Windows_VulnDriver_RadHwMgr_69cb9919 {
+    meta:
+        author = "Elastic Security"
+        id = "69cb9919-a6c6-4f84-8922-d41aa2cd505e"
+        fingerprint = "e9062e8e1de2d5b9284cb8c5ff89515e8dd1d66013ead7fe2aa0a689bfd1e25b"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: RadHwMgr.sys, Version: <= 3.1.0.22"
+        threat_name = "Windows.VulnDriver.RadHwMgr"
+        reference_sample = "00c3e86952eebb113d91d118629077b3370ebc41eeacb419762d2de30a43c09c"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 52 00 61 00 64 00 48 00 77 00 4D 00 67 00 72 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x15][\x00-\x00][\x00-\x00][\x00-\x00]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x16-\x16][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "RadHwMgr.pdb"
+        $str2 = "IOCTL_RADHWMGR_GET_GPIO"
+        $str3 = "IOCTL_RADHWMGR_READ_IO"
+        $str4 = "Radiant Systems, Inc.  Hardware Manager driver" wide
+        $str5 = "Radiant Hardware Manager for P15xx Platform" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
 }
 
 // ---- Windows_VulnDriver_Razer.yar ----
@@ -43137,6 +44777,34 @@ rule Windows_VulnDriver_Realtek_483cf476 {
         $str2 = "REALTEK Port I/O" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Realtek_852b2afe {
+    meta:
+        author = "Elastic Security"
+        id = "852b2afe-f11a-4a04-bd1a-38fef0cbde15"
+        fingerprint = "9e1a0a53b0fbe65ac407cba6155874c3849d5d44bf28844daebab735f687b3c6"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Realtek Semiconductor Corp., Version: <= 1.9.709.2020"
+        threat_name = "Windows.VulnDriver.Realtek"
+        reference_sample = "b205835b818d8a50903cf76936fcf8160060762725bd74a523320cfbd091c038"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 52 65 61 6C 74 65 6B 20 53 65 6D 69 63 6F 6E 64 75 63 74 6F 72 20 43 6F 72 70 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 72 00 74 00 6B 00 69 00 6F 00 77 00 38 00 78 00 36 00 34 00 2E 00 73 00 79 00 73 00 20 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x08][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x09-\x09][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x01]|[\x00-\xc4][\x02-\x02])|[\x09-\x09][\x00-\x00][\x01-\x01][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x06]|[\x00-\xe3][\x07-\x07])[\xc5-\xc5][\x02-\x02]|[\x09-\x09][\x00-\x00][\x01-\x01][\x00-\x00][\xe4-\xe4][\x07-\x07][\xc5-\xc5][\x02-\x02])/
+        $str1 = "rtkiow8x64.pdb"
+        $str2 = "IOCTL_PHYMEM_INFORM_FP_FW_S3S4S5"
+        $str3 = "IOCTL_PHYMEM_GETPCIULONG"
+        $str4 = "Realtek IO Driver  " wide
+        $str5 = "Realtek IO Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
 }
 
 // ---- Windows_VulnDriver_RealtimeDriver.yar ----
@@ -44562,6 +46230,31 @@ rule Windows_VulnDriver_ShiruiElectronics_9da0976f {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_ShiruiElectronics_d5ef80f2 {
+    meta:
+        author = "Elastic Security"
+        id = "d5ef80f2-ab79-4f17-8e29-a79bd5f22c29"
+        fingerprint = "6d92dfbf521ea41e22d60be2ee4a69c1761904f76f82de7dcdfe28b200ba237e"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Guangzhou Shirui Electronics Co., Ltd, Version: <= 0.0.1.6"
+        threat_name = "Windows.VulnDriver.ShiruiElectronics"
+        reference_sample = "3e4c9190b8c1b00e7d53f92cef0b66c16594cc26773ba8d5d682a5468ea86e00"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 47 75 61 6E 67 7A 68 6F 75 20 53 68 69 72 75 69 20 45 6C 65 63 74 72 6F 6E 69 63 73 20 43 6F 2E 2C 20 4C 74 64 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x05][\x00-\x00][\x01-\x01][\x00-\x00]|[\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00][\x01-\x01][\x00-\x00])/
+        $str1 = "WinCPUoC64.pdb"
+        $str2 = "Windows CPU Temperature Component" wide
+        $str3 = "seewo - Windows CPU Temperature Component" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $version and $str1 and $str2 and $str3
+}
+
 // ---- Windows_VulnDriver_Shunwang.yar ----
 rule Windows_VulnDriver_Shunwang_af2d9593 {
     meta:
@@ -45284,6 +46977,56 @@ rule Windows_VulnDriver_Supermicro_2bc17577 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
 }
 
+rule Windows_VulnDriver_Supermicro_b48014f4 {
+    meta:
+        author = "Elastic Security"
+        id = "b48014f4-6daf-4b3c-90df-99ce9aa1edbd"
+        fingerprint = "6366fe5e1f283bba7ed78ca7cbe0021bb6db4b0e5886c89f4eee85ba1d45e151"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 2.3.0.0"
+        threat_name = "Windows.VulnDriver.Supermicro"
+        reference_sample = "4f9d38567f3a2ac47ae1d8ac5e34a8c99a42a2ca3afc5f1ace44a4cd1097e814"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 70 00 68 00 79 00 6D 00 65 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x03-\x03][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "phymem.pdb"
+        $str2 = "phymem Application" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_Supermicro_2890712d {
+    meta:
+        author = "Elastic Security"
+        id = "2890712d-a394-477d-a1d0-31afbaff33eb"
+        fingerprint = "cb94e11bbca4ff4179704497e062bf19fc851fd6100344a952e7b7f308227ad1"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher, Version: <= 2.2.0.0"
+        threat_name = "Windows.VulnDriver.Supermicro"
+        reference_sample = "e7ecb1c259bb0e2b91f3b0a5f1970f4cfe68c59730f762cb3bb068db79e3612e"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 70 00 68 00 79 00 6D 00 65 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x01][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x02-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "phymem.pdb"
+        $str2 = "phymem Application" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+
 // ---- Windows_VulnDriver_SvIoCtrlx64.yar ----
 rule Windows_VulnDriver_SvIoCtrlx64_0640388e {
     meta:
@@ -45412,6 +47155,58 @@ rule Windows_VulnDriver_Symantec_2a989e3c {
         $str1 = "PGPwded.pdb"
         $str2 = "Symantec Encryption Desktop" wide
         $str3 = "PGPwde NT/Win2k driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Symantec_e7b7d0d7 {
+    meta:
+        author = "Elastic Security"
+        id = "e7b7d0d7-d94c-4db3-8f8c-5bf0c02c8ac6"
+        fingerprint = "4722d999a78e25f1c9a1bceebadb89c41e046f303a827240acbb0529916095b9"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Symantec Corporation, Version: <= 11.1.1.1200"
+        threat_name = "Windows.VulnDriver.Symantec"
+        reference_sample = "435f56a1f5bf3f89a29125b4e42396bb8d1499d20a5d4db865a35df23c41844f"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 53 79 6D 61 6E 74 65 63 20 43 6F 72 70 6F 72 61 74 69 6F 6E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 65 00 65 00 64 00 44 00 69 00 73 00 6B 00 45 00 6E 00 63 00 72 00 79 00 70 00 74 00 69 00 6F 00 6E 00 44 00 72 00 69 00 76 00 65 00 72 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0a][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x03]|[\x00-\xaf][\x04-\x04])[\x01-\x01][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\xb0-\xb0][\x04-\x04][\x01-\x01][\x00-\x00])/
+        $str1 = "eedDiskEncryptionDriver.pdb"
+        $str2 = "Client for Symantec Endpoint Encryption" wide
+        $str3 = "Disk Encryption Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Symantec_7005cb21 {
+    meta:
+        author = "Elastic Security"
+        id = "7005cb21-12fa-411e-b0e4-88fc0e0377de"
+        fingerprint = "16a34e5d8cec3515cd41b5410c6f422baf0a664544d07e8cf91907b3d7019719"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Symantec Corporation, Version: <= 11.1.3.554"
+        threat_name = "Windows.VulnDriver.Symantec"
+        reference_sample = "fab797f9e498b078dbea8c05e7ddcf157db9aa902e2f7c0e89e21c1308867f16"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 53 79 6D 61 6E 74 65 63 20 43 6F 72 70 6F 72 61 74 69 6F 6E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 65 00 65 00 64 00 44 00 69 00 73 00 6B 00 45 00 6E 00 63 00 72 00 79 00 70 00 74 00 69 00 6F 00 6E 00 44 00 72 00 69 00 76 00 65 00 72 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0a][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x01]|[\x00-\x29][\x02-\x02])[\x03-\x03][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\x2a-\x2a][\x02-\x02][\x03-\x03][\x00-\x00])/
+        $str1 = "eedDiskEncryptionDriver.pdb"
+        $str2 = "Client for Symantec Endpoint Encryption" wide
+        $str3 = "Disk Encryption Driver" wide
     condition:
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
@@ -47157,6 +48952,33 @@ rule Windows_VulnDriver_Wamsdk_3d68f8e0 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
 }
 
+rule Windows_VulnDriver_Wamsdk_f43e0ec0 {
+    meta:
+        author = "Elastic Security"
+        id = "f43e0ec0-90d3-418b-82bc-a7bdab325236"
+        fingerprint = "52e5aa21b808f4e6538d9dcfd2c954b7c47f4e6a2ba07cdc3bf0446699e69d48"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: WATCHDOGDEVELOPMENT.COM, LLC, Version: <= 1.1.100.0"
+        threat_name = "Windows.VulnDriver.Wamsdk"
+        reference_sample = "0002f4e9ccc4ef76e1d5a212c03457dab729352c834b967a187e447bd22df542"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 57 41 54 43 48 44 4F 47 44 45 56 45 4C 4F 50 4D 45 4E 54 2E 43 4F 4D 2C 20 4C 4C 43 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 77 00 61 00 6D 00 73 00 64 00 6B 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x63][\x00-\x00]|[\x01-\x01][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00][\x64-\x64][\x00-\x00])/
+        $str1 = "zam64.pdb"
+        $str2 = "IOCTL_CHECK_DRIVER_DISPATCH_ROUTINES"
+        $str3 = "IOCTL_FIX_CRITICAL_KERNEL_FUNCTIONS"
+        $str4 = "WatchDog Antimalware Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
 // ---- Windows_VulnDriver_WatchDog.yar ----
 rule Windows_VulnDriver_WatchDog_879e37e1 {
     meta:
@@ -47301,6 +49123,32 @@ rule Windows_VulnDriver_WibuKey64_6cfaa7de {
         $subject_name = { 06 03 55 04 03 [2] 57 49 42 55 2D 53 59 53 54 45 4D 53 20 41 47 }
         $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 57 00 69 00 62 00 75 00 4B 00 65 00 79 00 36 00 34 00 2E 00 53 00 79 00 73 00 00 00 }
         $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x31][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x32-\x32][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x0b]|[\x00-\xf1][\x0c-\x0c])|[\x32-\x32][\x00-\x00][\x06-\x06][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xf4][\x01-\x01])[\xf2-\xf2][\x0c-\x0c]|[\x32-\x32][\x00-\x00][\x06-\x06][\x00-\x00][\xf5-\xf5][\x01-\x01][\xf2-\xf2][\x0c-\x0c])/
+        $str1 = "WibuKey64.pdb"
+        $str2 = "WibuKey Software Protection System" wide
+        $str3 = "WibuKey Windows NT Kernel Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_WibuKey64_c9eb1364 {
+    meta:
+        author = "Elastic Security"
+        id = "c9eb1364-2cf0-4e69-823c-3e1bb137d25f"
+        fingerprint = "7c26dc0212476f89919d5ea9df406449948f5e98402e8327346b89c1bae4313f"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: WIBU-SYSTEMS AG, Version: <= 6.70.6532.500"
+        threat_name = "Windows.VulnDriver.WibuKey64"
+        reference_sample = "3e74265e10f596a89f2725b1fb19bd7098113d16301208c81b32356b34ee378a"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 57 49 42 55 2D 53 59 53 54 45 4D 53 20 41 47 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 57 00 69 00 62 00 75 00 4B 00 65 00 79 00 36 00 34 00 2E 00 53 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x45][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x46-\x46][\x00-\x00][\x06-\x06][\x00-\x00][\x00-\xff][\x00-\xff]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x18]|[\x00-\x83][\x19-\x19])|[\x46-\x46][\x00-\x00][\x06-\x06][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xf3][\x01-\x01])[\x84-\x84][\x19-\x19]|[\x46-\x46][\x00-\x00][\x06-\x06][\x00-\x00][\xf4-\xf4][\x01-\x01][\x84-\x84][\x19-\x19])/
         $str1 = "WibuKey64.pdb"
         $str2 = "WibuKey Software Protection System" wide
         $str3 = "WibuKey Windows NT Kernel Driver" wide
@@ -48231,6 +50079,30 @@ rule Windows_VulnDriver_Xkpsm_57f15dd2 {
         os = "windows"
     strings:
         $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 78 00 6B 00 70 00 73 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "xkpsm.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
+}
+
+rule Windows_VulnDriver_Xkpsm_d47b3730 {
+    meta:
+        author = "Elastic Security"
+        id = "d47b3730-6621-4cdb-afdb-52bb6e85c5e1"
+        fingerprint = "f33db130286590c5460e207864df8fdffe98a02477ea2e6df519287d51641736"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Kiosk Logix LLC, Version: <= 3.0.0.1"
+        threat_name = "Windows.VulnDriver.Xkpsm"
+        reference_sample = "64dc73096dd539f81d217434c705d8277856ecb74f62c7be5d2c29045dee0a25"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4B 69 6F 73 6B 20 4C 6F 67 69 78 20 4C 4C 43 }
         $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 78 00 6B 00 70 00 73 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
         $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
         $str1 = "xkpsm.pdb"

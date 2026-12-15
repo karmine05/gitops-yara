@@ -4,8 +4,8 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/macos/backdoor.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
- * Commit:    3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
- * Generated: 2026-12-07
+ * Commit:    7e5ed1dd70919e609e8a48f579406b1ba9f8fe40
+ * Generated: 2026-12-15
  * Rules:     7   Upstream files: 5
  *
  * Upstream rules are licensed under the Elastic License 2.0.

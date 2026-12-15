@@ -4,9 +4,9 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/linux/_all.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
- * Commit:    3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
- * Generated: 2026-12-07
- * Rules:     959   Upstream files: 276
+ * Commit:    7e5ed1dd70919e609e8a48f579406b1ba9f8fe40
+ * Generated: 2026-12-15
+ * Rules:     958   Upstream files: 275
  *
  * Upstream rules are licensed under the Elastic License 2.0.
  * See LICENSE-NOTICE.md. Rules are redistributed unmodified.
@@ -9837,27 +9837,6 @@ rule Linux_Trojan_Adlibrary_2e908e5f {
         os = "linux"
     strings:
         $a1 = { 32 04 39 83 C7 01 0F BE C0 89 04 24 E8 ?? ?? ?? ?? 3B 7C 24 ?? B8 00 00 00 00 0F 44 F8 83 C5 01 81 FD }
-    condition:
-        all of them
-}
-
-// ---- Linux_Trojan_Asacub.yar ----
-rule Linux_Trojan_Asacub_d3c4aa41 {
-    meta:
-        author = "Elastic Security"
-        id = "d3c4aa41-faae-4c85-bdc5-9e09483e92fb"
-        fingerprint = "4961023c719599bd8da6b8a17dbe409911334c21b45d62385dd02a6dd35fd2be"
-        creation_date = "2021-01-12"
-        last_modified = "2021-09-16"
-        threat_name = "Linux.Trojan.Asacub"
-        reference_sample = "15044273a506f825859e287689a57c6249b01bb0a848f113c946056163b7e5f1"
-        severity = 100
-        arch_context = "x86"
-        scan_context = "file, memory"
-        license = "Elastic License v2"
-        os = "linux"
-    strings:
-        $a = { 10 8B 0F 83 EC 08 50 57 FF 51 54 83 C4 10 8B 8B DC FF FF FF 89 4C }
     condition:
         all of them
 }

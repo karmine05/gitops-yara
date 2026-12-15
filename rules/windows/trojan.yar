@@ -4,9 +4,9 @@
  *
  * sigurl:    https://raw.githubusercontent.com/karmine05/gitops-yara/main/rules/windows/trojan.yar
  * Source:    https://github.com/elastic/protections-artifacts.git
- * Commit:    3da36660b7b5a43e8f6a75a3b5b6cb0a580d997c
- * Generated: 2026-12-07
- * Rules:     528   Upstream files: 217
+ * Commit:    7e5ed1dd70919e609e8a48f579406b1ba9f8fe40
+ * Generated: 2026-12-15
+ * Rules:     532   Upstream files: 217
  *
  * Upstream rules are licensed under the Elastic License 2.0.
  * See LICENSE-NOTICE.md. Rules are redistributed unmodified.
@@ -5401,6 +5401,32 @@ rule Windows_Trojan_Guloader_2f1e44c8 {
         2 of them
 }
 
+rule Windows_Trojan_Guloader_db068e6f {
+    meta:
+        author = "Elastic Security"
+        id = "db068e6f-6466-4400-9147-6cbe091af529"
+        fingerprint = "bf8532b6dc0c2bc01ebe5aee1e25ba11771b7432c69b71487543ac50da2886b5"
+        creation_date = "2026-11-17"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.Guloader"
+        reference = "https://www.elastic.co/security-labs/getting-gooey-with-guloader-downloader"
+        reference_sample = "401085bf5e1f89e51123a954004a89aa019bbf1304d0a3131c0888e5361f06d9"
+        severity = 100
+        arch_context = "x86, arm64"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $hash_loop = { C1 E0 05 [0-4] 01 D8 0F B6 0E 01 C8 35 ?? ?? ?? ?? 46 80 3E 00 75 ?? C2 04 00 }
+        $gate32 = { 89 E0 83 C4 06 FF 28 }
+        $debug_spin = { 38 08 74 03 90 EB FD }
+        $syscall = { 49 89 CA 0F 05 }
+        $peb = { 65 48 8B 00 48 B9 }
+        $veh = { 8B 44 24 04 ?? ?? 8B 10 ?? ?? 8B 12 }
+    condition:
+        4 of them
+}
+
 // ---- Windows_Trojan_Hancitor.yar ----
 rule Windows_Trojan_Hancitor_6738d84a {
     meta:
@@ -6425,6 +6451,28 @@ rule Windows_Trojan_LegionLoader_a00bfc62 {
         $a = { 45 0F B6 02 4D 8D 52 01 44 33 C0 41 FF C3 41 8B C0 41 D1 E8 83 E0 01 F7 D8 }
         $b = { 8D 43 01 0F B6 C8 48 8D 7F 01 8B D9 0F B6 14 0C 42 8D 04 02 44 0F B6 C0 }
         $c = { 6E 6F 6E 20 65 73 74 20 68 6F 6D 6F 2E 20 41 20 72 65 70 65 61 74 20 6E 65 63 65 73 73 65 20 65 73 74 2E }
+    condition:
+        2 of them
+}
+
+rule Windows_Trojan_LegionLoader_2677874b {
+    meta:
+        author = "Elastic Security"
+        id = "2677874b-6ae3-4d8e-8770-edec8485fa3a"
+        fingerprint = "9dae82e9d5ce4e03cda095461278fed66bc90b586ae91320d5ed828d08548454"
+        creation_date = "2026-11-18"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.LegionLoader"
+        reference_sample = "dd2b63fa5b935a2fca4112e37fb57632aa80c8b0f3ac60bf16d9022f66cf7f96"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a = { 48 8B 44 24 20 83 78 10 04 75 20 48 8B 44 24 20 8B 40 08 41 B9 10 00 00 00 4C 8B 44 24 70 8B D0 48 8B 4C 24 28 }
+        $b = { 48 8B 44 24 28 48 8B 4C 24 48 8B 49 04 89 48 08 48 8B 44 24 28 48 8B 4C 24 48 8B 09 89 48 10 48 8B 44 24 28 48 8B 4C 24 48 8B 49 04 89 48 0C }
+        $c = { 48 83 EC 28 4C 8D 0D ED FF FF FF 4C 8D 05 CE FF FF FF 33 D2 33 C9 FF 15 D4 FF FF FF 33 C0 48 83 C4 28 C3 }
     condition:
         2 of them
 }
@@ -9271,6 +9319,34 @@ rule Windows_Trojan_Remus_7a39fb15 {
         2 of them
 }
 
+rule Windows_Trojan_Remus_65396083 {
+    meta:
+        author = "Elastic Security"
+        id = "65396083-d0db-44ef-b394-dfddc4d25586"
+        fingerprint = "fc12d8c9abc93d20f343200e68c7e6254959b523a5b15c2c82482e148aee8d84"
+        creation_date = "2026-11-16"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.Remus"
+        reference_sample = "364b0e2b14abd1587f699f0ca719dc774a5ae4bc9f909317c89d42e1d2cf48a3"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = { 84 1B 10 48 D3 FA F7 E2 C3 C8 3D A2 25 D6 13 74 D6 23 E3 19 69 0F 33 EA 7A 6B BE 35 2B F2 EC F8 }
+        $b1 = { 41 FF ?? 75 ?? 44 0F B7 ?? 02 48 83 C1 02 66 45 85 ?? 75 }
+        $b2 = { 65 48 8B 10 31 C0 85 C9 0F 94 C0 4C 8D 05 ?? ?? ?? ?? 41 FF 24 C0 4C 8B ?? 18 49 83 ?? 10 31 C0 }
+        $b3 = { 65 48 8B 18 31 C0 85 F6 0F 94 C0 48 8D 0D ?? ?? ?? ?? FF 24 C1 48 8B 43 18 48 83 C0 10 31 FF }
+        $b4 = { 66 31 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 41 B8 00 08 00 00 FF D0 }
+        $b5 = { 66 89 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 FF D0 }
+        $b6 = { 66 89 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 41 B8 00 08 00 00 FF D0 }
+        $b7 = { 66 89 54 4C ?? FF 44 24 ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 FF D0 }
+        $b8 = { 44 89 C0 D1 E8 41 83 E0 01 41 F7 D8 41 21 D0 41 31 C0 45 89 C1 41 D1 E9 41 83 E0 01 41 F7 D8 41 21 D0 44 89 C0 44 31 C8 44 0F B7 01 48 83 C1 02 66 45 85 C0 0F 85 ?? ?? ?? ?? F7 D0 59 C3 }
+    condition:
+        $a1 and 2 of ($b*)
+}
+
 // ---- Windows_Trojan_RevStealer.yar ----
 rule Windows_Trojan_RevStealer_efc8ff20 {
     meta:
@@ -9708,6 +9784,34 @@ rule Windows_Trojan_SalatStealer_03d2a4ee {
         $a5 = "salat/screenshot.CaptureRect" ascii fullword
     condition:
         all of them
+}
+
+rule Windows_Trojan_SalatStealer_cdaa25e6 {
+    meta:
+        author = "Elastic Security"
+        id = "cdaa25e6-bf1e-4324-a134-8f6a7b358204"
+        fingerprint = "a5336f43cebea44fedabccf3515ae1e294cc4af7340ab1d589c574665d1d29a9"
+        creation_date = "2026-11-10"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.SalatStealer"
+        reference_sample = "8eb29131d1446ae252e7cb98ab45cc65869b30e3e18c3e06f9e9a315a9862f91"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = "OpusElvMigrate"
+        $a2 = "OpusUpdate"
+        $a3 = "opus-installscript"
+        $a4 = "User-Agent: salat/2.0"
+        $b1 = "Clients/DiscordTokens.txt"
+        $b2 = "Clients/SteamTokens.txt"
+        $b3 = "[crypto] zipping wallets"
+        $b4 = "src/makelog/invdump/elevator.rs"
+        $b5 = "get_chrome(root)"
+    condition:
+        2 of ($a*) and 2 of ($b*)
 }
 
 // ---- Windows_Trojan_ServHelper.yar ----
